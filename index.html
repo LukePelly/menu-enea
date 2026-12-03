@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il menu di Enea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6EF; --paper:#FFFFFF; --ink:#2A2723; --muted:#7B7369; --line:#EAE2D5; --line2:#F2ECE2;
+  --accent:#E0784C; --accent-soft:#FCE9DF; --ok:#4F8A3C; --warn:#C98A12;
+  --r:18px; --shadow:0 1px 2px rgba(60,40,20,.05),0 6px 22px -8px rgba(60,40,20,.14);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif; --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden;padding:44px 0 34px;background:
+  radial-gradient(900px 340px at 92% -10%, #FBE3D3 0%, transparent 60%),
+  radial-gradient(700px 300px at -5% 110%, #E7F0DC 0%, transparent 60%), var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:32px;align-items:end;position:relative;z-index:1}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:6px 12px;border-radius:99px}
+.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;margin:16px 0 12px}
+.hero h1 em{font-style:italic;color:var(--accent);font-weight:500}
+.hero p.lead{font-size:17.5px;color:#554D45;max-width:560px;margin:0}
+.hero-side{display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:440px}
+.stat{background:rgba(255,255,255,.75);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-family:var(--serif);font-size:26px;line-height:1.1}
+.stat span{font-size:12.5px;color:var(--muted)}
+.age{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:5px 5px 5px 16px;box-shadow:var(--shadow)}
+.age label{font-size:13px;color:var(--muted);font-weight:500}
+.seg{display:inline-flex;background:var(--line2);border-radius:99px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 14px;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--muted);transition:.2s}
+.seg button.on{background:var(--ink);color:#fff}
+.deco{position:absolute;inset:0;pointer-events:none}
+.deco span{position:absolute;border-radius:50%;opacity:.55}
+
+/* ---------- NAV ---------- */
+nav.tabs{position:sticky;top:0;z-index:20;background:rgba(250,246,239,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{border:0;background:none;padding:15px 14px 13px;font-weight:600;font-size:14.5px;color:var(--muted);border-bottom:2.5px solid transparent;white-space:nowrap;display:flex;gap:8px;align-items:center}
+nav.tabs button svg{width:17px;height:17px;opacity:.7}
+nav.tabs button.on{color:var(--ink);border-color:var(--accent)}
+nav.tabs button.on svg{opacity:1;color:var(--accent)}
+
+main{padding:30px 0 80px}
+section.view{display:none;animation:fade .35s ease}
+section.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.vhead h2{font-size:32px}
+.vhead p{margin:6px 0 0;color:var(--muted);max-width:640px}
+
+/* pills / chips */
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:var(--paper);padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600;display:inline-flex;gap:8px;align-items:center;transition:.15s}
+.pill:hover{border-color:#D8CCBB}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill .dots{display:inline-flex;gap:3px}
+.pill .dots i{width:7px;height:7px;border-radius:50%;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:4px 0 18px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* ---------- SETTIMANA ---------- */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.day h3{font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px 4px;display:flex;justify-content:space-between}
+.day h3 small{font-weight:600;letter-spacing:0;text-transform:none;color:#B3A898}
+.day.we h3{color:var(--accent)}
+.day .stack{display:flex;flex-direction:column;gap:12px}
+.meal{position:relative;background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:transform .18s, box-shadow .18s;border:1px solid rgba(0,0,0,.02);display:flex;flex-direction:column}
+.meal:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(60,40,20,.06),0 14px 30px -10px rgba(60,40,20,.25)}
+.meal-top{background:var(--s);color:var(--k);display:flex;align-items:center;gap:7px;padding:9px 12px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.meal-top .ico{width:18px;height:18px;color:var(--c);display:inline-flex}
+.meal-top .when{margin-left:auto;font-weight:600;letter-spacing:0;text-transform:none;opacity:.8}
+.meal-body{padding:12px 13px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meal h4{font-size:16.5px;line-height:1.22}
+.mrow{display:flex;gap:7px;align-items:flex-start;font-size:13px;color:#5E564D;line-height:1.35}
+.mrow svg{width:15px;height:15px;flex:none;margin-top:1px;color:#A89C8C}
+.mrow b{font-weight:600;color:var(--ink)}
+.meal .foot svg{width:13px;height:13px}
+.meal .foot{margin-top:auto;display:flex;justify-content:flex-start;white-space:nowrap;align-items:center;gap:6px;border-top:1px dashed var(--line);padding-top:8px;font-size:12px;color:var(--muted)}
+.chip-min{display:inline-block;font-size:11.5px;background:var(--line2);border-radius:99px;padding:0 7px;margin-left:2px;font-weight:600;color:#6A6157;white-space:nowrap}
+.panels{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:26px}
+.panel{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 22px 20px}
+.panel h3{font-size:20px;margin-bottom:4px}
+.panel .sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+.bal{display:flex;flex-direction:column;gap:12px}
+.bal-row{display:grid;grid-template-columns:120px 1fr 150px;gap:12px;align-items:center;font-size:14px}
+.bal-row .nm{display:flex;gap:7px;align-items:center;font-weight:600}
+.bal-row .nm i{width:16px;height:16px;display:inline-flex}
+.blocks{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.blocks i{height:14px;border-radius:4px;background:var(--line2)}
+.bal-row .tg{font-size:12.5px;color:var(--muted);text-align:right}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.checks .st{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;background:var(--ok)}
+.checks .st.no{background:var(--warn)}
+.checks small{display:block;color:var(--muted);font-size:12.5px}
+.note{margin-top:18px;background:var(--accent-soft);border-radius:14px;padding:14px 16px;font-size:14px;color:#6B3F28;display:flex;gap:12px;align-items:flex-start}
+.note svg{width:20px;height:20px;flex:none;color:var(--accent);margin-top:1px}
+
+/* ---------- MESE ---------- */
+.month{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;overflow-x:auto}
+.mgrid{display:grid;grid-template-columns:110px repeat(9,minmax(96px,1fr));gap:6px;min-width:1000px}
+.mgrid .h{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:4px 6px;text-align:center}
+.mgrid .h small{display:block;font-weight:500;letter-spacing:0;text-transform:none;color:#B3A898}
+.mgrid .wk{font-family:var(--serif);font-size:17px;font-weight:600;display:flex;flex-direction:column;justify-content:center;padding-left:6px}
+.mgrid .wk small{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:500}
+.cell{background:var(--s);color:var(--k);border-radius:12px;padding:9px 10px;font-size:12.5px;line-height:1.25;font-weight:600;cursor:pointer;border-left:4px solid var(--c);min-height:74px;display:flex;flex-direction:column;gap:5px;transition:.15s}
+.cell:hover{filter:brightness(.97);transform:translateY(-1px)}
+.cell small{font-weight:500;opacity:.8;font-size:11.5px}
+.mfoot{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.mcard{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px}
+.mcard h4{font-size:17px;margin-bottom:8px}
+.mcard ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.mcard li{display:flex;gap:8px;font-size:13.5px;align-items:flex-start}
+.mcard li i{width:15px;height:15px;flex:none;display:inline-flex;margin-top:2px}
+
+/* ---------- PIATTI ---------- */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.rcard{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .18s, box-shadow .18s}
+.rcard:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(60,40,20,.06),0 14px 30px -10px rgba(60,40,20,.25)}
+.rcard .art{height:112px;background:var(--s);position:relative;overflow:hidden}
+.rcard .art .big{position:absolute;right:-14px;bottom:-22px;width:130px;height:130px;color:var(--c);opacity:.9}
+.rcard .art .big svg,.ico svg{width:100%;height:100%}
+.rcard .art .wb{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.85);color:var(--k);font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+.rcard .art .ct{position:absolute;left:14px;bottom:12px;color:var(--k);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.rcard .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rcard h4{font-size:18.5px;line-height:1.2}
+.rcard p{margin:0;font-size:13.5px;color:#5E564D}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tag{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--line2);color:#6A6157}
+.tag.c{background:var(--s);color:var(--k)}
+.subh{font-size:22px;margin:36px 0 14px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.fitem{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.fitem span{color:var(--muted);font-size:12.5px}
+
+/* ---------- MODAL ---------- */
+.ov{position:fixed;inset:0;background:rgba(42,39,35,.45);backdrop-filter:blur(3px);z-index:50;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
+.ov.on{display:flex;animation:fade .2s}
+.modal{background:var(--paper);border-radius:24px;max-width:860px;width:100%;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.4)}
+.mh{background:var(--s);color:var(--k);padding:26px 28px 22px;position:relative;overflow:hidden}
+.mh .big{position:absolute;right:-20px;top:-16px;width:170px;height:170px;color:var(--c);opacity:.35}
+.mh .x{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.8);font-size:20px;line-height:1;z-index:2}
+.mh .ct{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.mh h3{font-size:30px;margin:6px 0 8px;color:var(--ink);max-width:640px;position:relative}
+.mh p{margin:0;color:#4D463F;max-width:640px;position:relative}
+.mh .meta{margin-top:14px;position:relative}
+.mh .tag{background:rgba(255,255,255,.75);color:var(--k)}
+.mb{padding:24px 28px 28px;display:grid;grid-template-columns:1fr 1.35fr;gap:28px}
+.mb h5{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.ing{width:100%;border-collapse:collapse;font-size:14px}
+.ing td{padding:7px 0;border-bottom:1px solid var(--line2)}
+.ing td.q{text-align:right;font-weight:600;white-space:nowrap;padding-left:10px}
+.ing td.t{text-align:right;color:var(--muted);white-space:nowrap;padding-left:10px;font-size:13px}
+.ing th{font-size:11.5px;color:var(--muted);font-weight:600;text-align:right;padding-bottom:6px}
+.ing th:first-child{text-align:left}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:14.5px}
+ol.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--s);color:var(--k);font-weight:700;display:grid;place-items:center;font-size:13px}
+.tex{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.tex div{display:grid;grid-template-columns:72px 1fr;gap:10px;font-size:13.5px;padding:8px 10px;border-radius:10px;background:var(--line2)}
+.tex div b{font-weight:700}
+.tex div.on{background:var(--s);color:var(--k)}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13.5px;margin-top:18px}
+.box ul{margin:6px 0 0;padding-left:18px}
+.box li{margin:3px 0}
+.inmenu{display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.inmenu span{display:flex;gap:8px}
+.inmenu b{min-width:122px}
+
+/* ---------- SPESA ---------- */
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.toggle{display:inline-flex;gap:10px;align-items:center;font-size:14px;font-weight:600;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:7px 14px 7px 8px;cursor:pointer;user-select:none}
+.toggle .sw{width:36px;height:21px;border-radius:99px;background:#DCD3C6;position:relative;transition:.2s}
+.toggle .sw::after{content:'';position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on .sw{background:var(--ok)}
+.toggle.on .sw::after{left:18px}
+.btn{border:0;background:var(--ink);color:#fff;padding:9px 16px;border-radius:99px;font-weight:600;font-size:14px;display:inline-flex;gap:8px;align-items:center}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.btn svg{width:16px;height:16px}
+.shop{columns:3 300px;column-gap:16px;margin-top:20px}
+.rep{break-inside:avoid;background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px 10px;margin-bottom:16px}
+.rep h4{font-size:18px;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.rep h4 span{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:500}
+.it{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line2);cursor:pointer}
+.it:first-of-type{border-top:0}
+.it .cb{width:20px;height:20px;border-radius:6px;border:2px solid #D3C8B8;flex:none;margin-top:1px;display:grid;place-items:center;transition:.15s}
+.it.done .cb{background:var(--ok);border-color:var(--ok)}
+.it.done .cb::after{content:'';width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.it .nm{flex:1;font-size:14.5px}
+.it .nm small{display:block;color:var(--muted);font-size:12.3px;line-height:1.35;margin-top:1px}
+.it .q{font-weight:700;font-size:14px;white-space:nowrap}
+.it.done .nm,.it.done .q{text-decoration:line-through;opacity:.45}
+.it .home{font-size:11px;font-weight:600;color:#9A8F80;background:var(--line2);border-radius:99px;padding:1px 7px;margin-left:6px}
+.progress{height:8px;background:var(--line2);border-radius:99px;overflow:hidden;width:200px}
+.progress i{display:block;height:100%;background:var(--ok);width:0;transition:.3s}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;transition:.25s;z-index:60}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- CUCINA ---------- */
+.cook{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:'';position:absolute;left:43px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:84px 1fr;gap:6px;padding:9px 0;position:relative;font-size:14.5px}
+.tl li .t{font-family:var(--serif);font-weight:600;font-size:16px;background:var(--paper);z-index:1;display:flex;align-items:flex-start;gap:8px}
+.tl li .t::after{content:'';width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--accent-soft);margin-top:4px;position:absolute;left:35px}
+.tl li .t span{width:30px}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.four div{background:var(--s);color:var(--k);border-radius:14px;padding:12px 13px;font-size:13.5px;font-weight:600;cursor:pointer;line-height:1.3}
+.four div small{display:block;font-weight:500;margin-top:4px;opacity:.85}
+.thaw{width:100%;border-collapse:collapse;font-size:14px}
+.thaw td{padding:9px 6px;border-bottom:1px solid var(--line2);vertical-align:top}
+.thaw td:first-child{font-weight:700;white-space:nowrap;width:110px}
+.thaw .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+
+/* ---------- PERCHE ---------- */
+.why3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wcard{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+.wcard .n{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:12px}
+.wcard .n svg{width:22px;height:22px}
+.wcard h4{font-size:19px;margin-bottom:6px}
+.wcard p{margin:0;font-size:14px;color:#5E564D}
+.plate{display:flex;gap:6px;margin-top:14px}
+.plate span{flex:1;border-radius:10px;padding:8px;font-size:12px;font-weight:600;text-align:center}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;counter-reset:r}
+.rule{background:var(--paper);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:38px 1fr;gap:12px;box-shadow:var(--shadow);counter-increment:r}
+.rule::before{content:counter(r);font-family:var(--serif);font-size:26px;font-weight:600;color:var(--accent);line-height:1}
+.rule b{display:block;font-size:15px;margin-bottom:2px}
+.rule span{font-size:13.5px;color:#5E564D}
+table.t{width:100%;border-collapse:collapse;font-size:14px;background:var(--paper);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+table.t th{background:#F3ECE1;text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7B6F60;padding:11px 14px}
+table.t td{padding:11px 14px;border-top:1px solid var(--line2)}
+table.t td.hl,table.t th.hl{background:var(--accent-soft)}
+table.t td .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.growth{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:6px}
+.growth::before{content:'';position:absolute;left:0;right:0;top:19px;height:3px;background:linear-gradient(90deg,#F6C9B2,var(--accent));border-radius:3px}
+.gstep{padding:0 14px 0 0;position:relative}
+.gstep .pt{width:40px;height:40px;border-radius:50%;background:var(--paper);border:3px solid var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px;position:relative;z-index:1;margin-bottom:10px}
+.gstep.now .pt{background:var(--accent);color:#fff}
+.gstep h5{font-family:var(--serif);font-size:17px;margin:0 0 4px}
+.gstep p{margin:0;font-size:13.5px;color:#5E564D}
+.avoid{display:flex;flex-wrap:wrap;gap:8px}
+.avoid span{background:#FBE7E2;color:#8E3A25;border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.lst{margin:0;padding-left:18px;font-size:14px}
+.lst li{margin:5px 0}
+.src{columns:2 340px;font-size:13.5px;padding-left:18px}
+.src li{margin:0 0 8px;break-inside:avoid}
+.src a{color:#2E6E9E;text-decoration:none}
+.src a:hover{text-decoration:underline}
+.disc{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding-top:16px}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1100px){
+  .week{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mfoot{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-side{align-items:flex-start}
+  .week{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panels,.cook,.two,.why3,.rules{grid-template-columns:1fr}
+  .mb{grid-template-columns:1fr}
+  .growth{grid-template-columns:1fr 1fr;row-gap:20px}
+  .growth::before{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .week{grid-template-columns:1fr}
+  .bal-row{grid-template-columns:90px 1fr;}
+  .bal-row .tg{grid-column:1/-1;text-align:left;margin-top:-6px}
+  .mfoot{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+}
+@media print{
+  .hero,nav.tabs,.toolbar,.vhead p{display:none!important}
+  body{background:#fff}
+  .rep,.panel,.meal{box-shadow:none;border:1px solid #ddd}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="deco">
+    <span style="width:120px;height:120px;background:#F6CBB4;right:38%;top:-50px"></span>
+    <span style="width:60px;height:60px;background:#D9E7C8;right:6%;bottom:16px"></span>
+    <span style="width:26px;height:26px;background:#F1D79A;right:30%;bottom:40px"></span>
+  </div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Piano pasti &middot; inverno 2026-27</span>
+      <h1>Il menu di <em>Enea</em></h1>
+      <p class="lead">Dalle pappe ai piatti da bambino grande: 7 cene e 2 pranzi del weekend, una sessione di cucina a settimana e il freezer che lavora per voi.</p>
+    </div>
+    <div class="hero-side">
+      <div class="age">
+        <label>Età di Enea</label>
+        <div class="seg" id="ageSeg">
+          <button data-age="10" class="on">10-11 mesi</button>
+          <button data-age="12">12+ mesi</button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>16</b><span>piatti base</span></div>
+        <div class="stat"><b>4</b><span>ricette a settimana</span></div>
+        <div class="stat"><b>&le;10&#8242;</b><span>la sera, per pasto</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap" id="tabs">
+    <button data-tab="settimana" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Settimana</button>
+    <button data-tab="mese"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Mese</button>
+    <button data-tab="piatti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="7"/><path d="M12 6V3M5 20l2-2M19 20l-2-2"/></svg>Piatti</button>
+    <button data-tab="spesa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>Spesa</button>
+    <button data-tab="cucina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 11h20M9 7c0-2 1.5-2 1.5-4M14 7c0-2 1.5-2 1.5-4"/></svg>Sessione di cucina</button>
+    <button data-tab="perche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Perché così</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- SETTIMANA -->
+  <section class="view on" id="v-settimana">
+    <div class="vhead">
+      <div>
+        <h2 id="wkTitle">Settimana 1</h2>
+        <p>Ogni pasto è una base dal freezer più un complemento fresco da fare la sera. Tocca un piatto per vedere ricetta, porzioni e consistenza giusta per l'età.</p>
+      </div>
+      <div class="pills" id="wkPills"></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="week" id="weekGrid"></div>
+    <div class="panels">
+      <div class="panel">
+        <h3>Equilibrio della settimana</h3>
+        <p class="sub">Fonti proteiche sui 9 pasti a casa. Con i 5 pranzi all'asilo si arriva alle frequenze consigliate su 14 pasti.</p>
+        <div class="bal" id="balance"></div>
+      </div>
+      <div class="panel">
+        <h3>Controlli automatici</h3>
+        <p class="sub">Le regole del menu, verificate sui pasti di questa settimana.</p>
+        <ul class="checks" id="checks"></ul>
+      </div>
+    </div>
+    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><div><b>Con l'asilo.</b> Se a pranzo Enea ha già mangiato la stessa fonte proteica della cena (per esempio pesce e pesce), scambiate quella cena con un'altra della stessa settimana: le basi sono tutte in freezer, quindi lo scambio non costa nulla.</div></div>
+  </section>
+
+  <!-- MESE -->
+  <section class="view" id="v-mese">
+    <div class="vhead">
+      <div>
+        <h2>Il mese a colpo d'occhio</h2>
+        <p>Quattro settimane che ruotano. Ogni colore è una fonte proteica: si vede subito che non ci sono mai due pasti di fila con la stessa, e che ogni settimana ha lo stesso ritmo.</p>
+      </div>
+    </div>
+    <div class="legend" id="legend2"></div>
+    <div class="month"><div class="mgrid" id="mgrid"></div></div>
+    <div class="mfoot" id="mfoot"></div>
+  </section>
+
+  <!-- PIATTI -->
+  <section class="view" id="v-piatti">
+    <div class="vhead">
+      <div>
+        <h2>I 16 piatti base</h2>
+        <p>Tutti congelabili in monoporzione. Ognuno torna 2 o 3 volte nella sua settimana, con complementi diversi, e poi ruota il mese successivo.</p>
+      </div>
+      <div class="pills" id="fPills"></div>
+    </div>
+    <div class="rgrid" id="rgrid"></div>
+    <h3 class="subh">I complementi freschi della sera</h3>
+    <p style="color:var(--muted);margin:-6px 0 14px;font-size:14px">Si preparano mentre si scalda la base. Le verdure surgelate al naturale vanno benissimo.</p>
+    <div class="fgrid" id="fgrid"></div>
+  </section>
+
+  <!-- SPESA -->
+  <section class="view" id="v-spesa">
+    <div class="vhead">
+      <div>
+        <h2 id="shopTitle">Lista della spesa</h2>
+        <p>Calcolata dai piatti della settimana scelta, comprese le basi da cucinare e i complementi freschi. Le quantità seguono l'età impostata in alto.</p>
+      </div>
+      <div class="pills" id="shopPills"></div>
+    </div>
+    <div class="toolbar">
+      <div class="toggle" id="dbl"><span class="sw"></span>Doppia dose delle basi (scorta per il mese dopo)</div>
+      <button class="btn" id="copyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copia lista</button>
+      <button class="btn ghost" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>Stampa</button>
+      <div style="display:flex;gap:10px;align-items:center;margin-left:auto;font-size:13px;color:var(--muted)"><div class="progress"><i id="prog"></i></div><span id="progTxt"></span></div>
+    </div>
+    <div class="shop" id="shop"></div>
+    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><div><b>Quantità piccole, acquisti normali.</b> Sono grammi "da bambino": al banco del pesce o della carne prendete la porzione minima e usate il resto per voi, oppure attivate la doppia dose e mettete via la scorta per il mese dopo (il menu si ripete ogni 4 settimane, quindi la scorta resta in freezer circa un mese).</div></div>
+  </section>
+
+  <!-- CUCINA -->
+  <section class="view" id="v-cucina">
+    <div class="vhead">
+      <div>
+        <h2 id="cookTitle">Sessione di cucina</h2>
+        <p>Una sola sessione nel weekend (la domenica è l'ideale) prepara le basi da lunedì a domenica successiva. I tempi sono indicativi, con due fuochi e il forno in parallelo.</p>
+      </div>
+      <div class="pills" id="cookPills"></div>
+    </div>
+    <div class="cook">
+      <div class="panel">
+        <h3>La scaletta</h3>
+        <p class="sub" id="cookTot"></p>
+        <div class="note" style="margin:0 0 16px" id="cookBefore"></div>
+        <ol class="tl" id="tl"></ol>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="panel">
+          <h3>Le 4 basi della settimana</h3>
+          <p class="sub">Con le porzioni da preparare.</p>
+          <div class="four" id="four"></div>
+        </div>
+        <div class="panel">
+          <h3>Calendario di scongelamento</h3>
+          <p class="sub">Ogni sera si sposta in frigo la porzione del giorno dopo. Mai scongelare a temperatura ambiente.</p>
+          <table class="thaw" id="thaw"></table>
+        </div>
+        <div class="panel">
+          <h3>Il kit</h3>
+          <ul class="lst">
+            <li>12-15 contenitori monoporzione da 150-250 ml con coperchio, adatti a freezer e microonde</li>
+            <li>Stampi da muffin in silicone e un vassoio per congelare polpettine e gnudi separati</li>
+            <li>Sacchetti gelo e un pennarello: su ogni porzione <b>nome del piatto e data</b></li>
+            <li>Passaverdure o minipimer per regolare la consistenza</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERCHE -->
+  <section class="view" id="v-perche">
+    <div class="vhead">
+      <div>
+        <h2>Perché il menu è fatto così</h2>
+        <p>Le scelte vengono dalle indicazioni del Ministero della Salute, delle ASL e delle società di pediatria. In fondo trovate le fonti.</p>
+      </div>
+    </div>
+
+    <div class="why3">
+      <div class="wcard"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h9"/></svg></div>
+        <h4>Il pasto da "bambino grande"</h4>
+        <p>Dai 10-12 mesi il pasto assomiglia a quello di famiglia: un cereale, una fonte proteica, verdura, frutta e un filo d'olio a crudo. Niente sale, niente zucchero.</p>
+        <div class="plate"><span style="background:#FBEFD3;color:#8F6410">Cereale</span><span style="background:#F7E4DD;color:#8E3A25">Proteine</span><span style="background:#EAF1DF;color:#3E5F24">Verdura</span><span style="background:#FCE9DF;color:#A24F2A">Frutta</span></div>
+      </div>
+      <div class="wcard"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/></svg></div>
+        <h4>Freezer + fresco</h4>
+        <p>La parte lunga (legumi, ragù, polpette, spezzatini) si cucina una volta e si congela. Il cereale si fa al momento: pasta e riso cotti si congelano male, couscous e polenta sono pronti in 5 minuti.</p>
+      </div>
+      <div class="wcard"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+        <h4>Decide lui quanto</h4>
+        <p>Le porzioni sono indicative. Le linee guida chiedono un'alimentazione responsiva: si propone, non si insiste. Se un giorno mangia metà, va bene; conta la settimana, non il singolo pasto.</p>
+      </div>
+    </div>
+
+    <h3 class="subh">Le regole del menu</h3>
+    <div class="rules">
+      <div class="rule"><div><b>Mai la stessa fonte proteica in due pasti di fila</b><span>Neanche a cavallo tra due settimane. La sequenza è sempre legumi, pesce, carne, legumi, jolly, pesce, legumi, carne, jolly.</span></div></div>
+      <div class="rule"><div><b>Carne rossa al massimo una volta a settimana</b><span>Solo nelle settimane 2 e 4 (manzo, vitello). Nelle settimane 1 e 3 carne bianca: tacchino e pollo.</span></div></div>
+      <div class="rule"><div><b>Legumi 3 volte su 9</b><span>Sono la fonte proteica più raccomandata (3-4 volte a settimana) e quella che all'asilo compare meno.</span></div></div>
+      <div class="rule"><div><b>Pesce 2, carne 2, uovo o formaggio 2</b><span>Uovo e formaggio si alternano a settimane. Sommati ai pranzi dell'asilo si rientra nelle frequenze consigliate.</span></div></div>
+      <div class="rule"><div><b>La stessa base non torna il giorno dopo</b><span>Le 3 porzioni di legumi cadono lunedì, giovedì e sabato sera, ogni volta con un cereale diverso.</span></div></div>
+      <div class="rule"><div><b>Legumi sempre con vitamina C</b><span>Pomodoro e verdure nella ricetta, agrumi o kiwi come frutta: la vitamina C aumenta l'assorbimento del ferro vegetale.</span></div></div>
+      <div class="rule"><div><b>Pesci piccoli e medi</b><span>Merluzzo, nasello, orata, salmone. Niente pesce spada, tonno fresco, palombo: accumulano mercurio.</span></div></div>
+      <div class="rule"><div><b>Verdura di stagione</b><span>Zucca, carote, broccoli, cavolfiore, porri, spinaci, finocchi. In primavera si cambiano con piselli freschi, zucchine, fagiolini, asparagi.</span></div></div>
+      <div class="rule"><div><b>Il weekend è per le novità</b><span>A pranzo del sabato e della domenica c'è tempo per consistenze nuove e per mangiare tutti insieme: si impara guardando voi.</span></div></div>
+      <div class="rule"><div><b>Tutto è congelabile e si scalda in 10 minuti</b><span>Le ricette sono scelte per tenere bene il freezer: niente pasta o riso già cotti da soli, niente uova sode, patate solo in purè o negli impasti.</span></div></div>
+    </div>
+
+    <h3 class="subh">Frequenze: linee guida e il nostro piano</h3>
+    <table class="t">
+      <thead><tr><th>Fonte proteica</th><th>Linee guida (su 14 pasti)</th><th>Nel menu (su 9 pasti a casa)</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td><span class="dot" style="background:#5E8B3A"></span>Legumi</td><td>3-4 volte</td><td><b>3</b></td><td>All'inizio passati o schiacciati, interi verso i 2 anni</td></tr>
+        <tr><td><span class="dot" style="background:#2E6E9E"></span>Pesce</td><td>2-4 volte</td><td><b>2</b></td><td>Più l'eventuale pesce dell'asilo</td></tr>
+        <tr><td><span class="dot" style="background:#C2553A"></span>Carne</td><td>2-3 volte (max 3-4)</td><td><b>2</b></td><td>Preferibilmente bianca, rossa 1 volta</td></tr>
+        <tr><td><span class="dot" style="background:#D2961C"></span>Uova</td><td>1-2 volte</td><td><b>2</b> a settimane alterne</td><td>Media di 1 a settimana; sempre ben cotte</td></tr>
+        <tr><td><span class="dot" style="background:#8A68B4"></span>Formaggio</td><td>1-2 volte</td><td><b>2</b> a settimane alterne</td><td>Ricotta e grana; in più il grana grattugiato nei piatti</td></tr>
+        <tr><td>Salumi</td><td>occasionalmente</td><td>0</td><td>Non servono: meglio carne fresca</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="subh">Porzioni indicative per pasto</h3>
+    <table class="t" id="portions">
+      <thead><tr><th>Alimento</th><th data-a="10">10-11 mesi</th><th data-a="12">12 mesi e oltre</th></tr></thead>
+      <tbody>
+        <tr><td>Pasta, riso, couscous, polenta (crudi)</td><td data-a="10">20-30 g</td><td data-a="12">30-40 g</td></tr>
+        <tr><td>Pane</td><td data-a="10">20-25 g</td><td data-a="12">25-30 g</td></tr>
+        <tr><td>Carne</td><td data-a="10">25-30 g</td><td data-a="12">35-40 g</td></tr>
+        <tr><td>Pesce</td><td data-a="10">30-40 g</td><td data-a="12">50-60 g</td></tr>
+        <tr><td>Legumi secchi / cotti</td><td data-a="10">15 g / 40 g</td><td data-a="12">20 g / 50 g</td></tr>
+        <tr><td>Uovo</td><td data-a="10">½-1</td><td data-a="12">1</td></tr>
+        <tr><td>Ricotta</td><td data-a="10">30-40 g</td><td data-a="12">40 g</td></tr>
+        <tr><td>Grana grattugiato</td><td data-a="10">5 g</td><td data-a="12">5-10 g</td></tr>
+        <tr><td>Verdura cotta</td><td data-a="10">40-60 g</td><td data-a="12">50-60 g</td></tr>
+        <tr><td>Frutta</td><td data-a="10">80-100 g</td><td data-a="12">100 g</td></tr>
+        <tr><td>Olio extravergine d'oliva</td><td data-a="10">1-2 cucchiaini</td><td data-a="12">2 cucchiaini</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="subh">Da qui ai 18 mesi</h3>
+    <div class="panel">
+      <div class="growth" id="growth">
+        <div class="gstep" data-a="10"><div class="pt">10</div><h5>10 mesi</h5><p>Schiacciato, tritato, pezzetti morbidissimi. Pastine più grandi, couscous, polpettine sbriciolate, primi finger food cotti.</p></div>
+        <div class="gstep" data-a="11"><div class="pt">11</div><h5>11 mesi</h5><p>Pezzetti più grandi da masticare con le gengive. Pasta piccola (ditalini, farfalline, risoni), frittatine, gnocchetti.</p></div>
+        <div class="gstep" data-a="12"><div class="pt">12</div><h5>12 mesi</h5><p>Quasi tutto come la famiglia, tagliato a misura. Latte vaccino intero come bevanda, legumi schiacciati a metà.</p></div>
+        <div class="gstep" data-a="18"><div class="pt">18</div><h5>12-18 mesi</h5><p>Cibo di famiglia senza sale, porzioni che crescono, autonomia con la forchetta. Legumi interi verso i 2 anni.</p></div>
+      </div>
+    </div>
+
+    <div class="two" style="margin-top:22px">
+      <div class="panel">
+        <h3>Cosa evitare nel primo anno</h3>
+        <p class="sub">E in parte anche dopo.</p>
+        <div class="avoid"><span>Sale e dado</span><span>Zucchero</span><span>Miele (botulismo)</span><span>Latte vaccino da bere</span><span>Pesce spada, tonno fresco, palombo</span><span>Molluschi e crostacei</span><span>Funghi</span><span>Tè e tisane</span><span>Fritti e insaccati</span><span>Uova, carne e pesce poco cotti</span></div>
+        <ul class="lst" style="margin-top:14px">
+          <li>Il latte vaccino <b>in cottura</b> e in piccole quantità va bene; da bere dopo i 12 mesi, intero, senza superare circa 400-500 ml al giorno.</li>
+          <li>Fino all'anno continua il latte materno o la formula, indicativamente 400-500 ml al giorno.</li>
+          <li>Vitamina D: chiedete al pediatra se proseguire l'integrazione dopo l'anno.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Sicurezza a tavola</h3>
+        <p class="sub">Dalle linee di indirizzo del Ministero della Salute sul soffocamento da cibo.</p>
+        <ul class="lst">
+          <li>Sempre seduto, con un adulto accanto. Mai mentre gioca o cammina.</li>
+          <li>Alimenti tondi o cilindrici (uva, pomodorini, olive, carote, wurstel) tagliati <b>per il lungo</b> e poi a pezzetti.</li>
+          <li>Verdure cotte morbide, mai crude e dure. Frutta secca solo in crema.</li>
+          <li>Polpette, frittate e pancake devono schiacciarsi tra lingua e palato.</li>
+          <li>Mozzarella e formaggi filanti a pezzetti, non fusi nei piatti caldi.</li>
+          <li>Un corso di disostruzione pediatrica (CRI, ASL) vale la serata.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h3>Congelare in sicurezza</h3>
+      <p class="sub">Le regole che rendono il sistema sicuro.</p>
+      <div class="two">
+        <ul class="lst">
+          <li><b>Raffreddare in fretta</b>: porzionare subito in contenitori bassi, in freezer entro 1-2 ore.</li>
+          <li><b>Etichetta</b> con piatto e data. Freezer a -18 °C.</li>
+          <li><b>Durata</b>: piatti di carne, legumi e verdure 2-3 mesi; con pesce 1-2 mesi. Obiettivo: consumare entro 4-6 settimane.</li>
+        </ul>
+        <ul class="lst">
+          <li><b>Scongelare in frigo</b> la sera prima, oppure bagnomaria o microonde. Mai a temperatura ambiente.</li>
+          <li><b>Riscaldare</b> finché è fumante anche al centro, mescolare, poi far intiepidire e controllare.</li>
+          <li><b>Mai ricongelare</b>. Gli avanzi del piatto si buttano.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="subh">Fonti</h3>
+    <ul class="src">
+      <li><a href="https://www.quotidianosanita.it/allegati/allegato2029992.pdf" target="_blank">Ministero della Salute, Corretta alimentazione ed educazione nutrizionale nella prima infanzia (FAQ)</a></li>
+      <li><a href="https://www.ausl.re.it/allegati/INFO%20PAZIENTI/PEDIATRIA/Guida_10_mesi%20definitiva.pdf" target="_blank">AUSL Reggio Emilia, Quando ha 10-11 mesi</a></li>
+      <li><a href="https://www.iltuopediatra.eu/doc/ALIMENTAZIONE_dai_10_mesi.pdf" target="_blank">Alimentazione dai 10 ai 36 mesi: porzioni e frequenze</a></li>
+      <li><a href="https://www.aopd.veneto.it/mys/apridoc/iddoc/2705" target="_blank">Azienda Ospedale Università Padova, porzioni e frequenze</a></li>
+      <li><a href="https://www.uppa.it/alimentazione-dei-bambini/" target="_blank">Uppa, Alimentazione dei bambini: come strutturarla</a></li>
+      <li><a href="https://www.aslvco.it/wp-content/uploads/2026/01/3.Menu-estivo-BASE-NIDI-e-MICRONIDI-2.pdf" target="_blank">ASL VCO, menu nidi: alimenti esclusi nel primo anno</a></li>
+      <li><a href="https://www.epicentro.iss.it/allattamento/alimentazione-complementare-infantile-linea-guida-oms-2023" target="_blank">ISS, sintesi della linea guida OMS 2023 sull'alimentazione complementare</a></li>
+      <li><a href="https://www.comune.russi.ra.it/aree-tematiche/istruzione-scuola-e-giovani/servizi-scolastici/ristorazione-scolastica-1/linee-guida-anti-soffocamento.pdf/@@download/file/Linee%20guida%20anti%20soffocamento.pdf" target="_blank">Ministero della Salute, Linee di indirizzo per la prevenzione del soffocamento da cibo</a></li>
+      <li><a href="https://www.msdmanuals.com/it/casa/problemi-di-salute-dei-bambini/cura-di-neonati-e-lattanti/avvio-dei-cibi-soli-nei-lattanti" target="_blank">MSD Manuals, avvio dei cibi solidi e miele</a></li>
+      <li><a href="https://www.nostrofiglio.it/famiglia/ricette/scongelare-il-cibo-per-i-bambini-l-errore" target="_blank">Nostrofiglio, scongelare il cibo dei bambini</a></li>
+    </ul>
+    <p class="disc">Questo menu raccoglie indicazioni generali e non sostituisce il parere del pediatra, soprattutto per porzioni, allergie e integrazioni. Presuppone che Enea abbia già assaggiato senza problemi uovo, pesce, legumi, latticini e glutine.</p>
+  </section>
+</main>
+
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ====== DATI ======
+const CATS = {
+  legumi:    { label: 'Legumi',    color: '#5E8B3A', soft: '#EAF1DF', ink: '#3E5F24' },
+  pesce:     { label: 'Pesce',     color: '#2E6E9E', soft: '#E1ECF5', ink: '#1F4F73' },
+  carne:     { label: 'Carne',     color: '#C2553A', soft: '#F7E4DD', ink: '#8E3A25' },
+  uovo:      { label: 'Uovo',      color: '#D2961C', soft: '#FBEFD3', ink: '#8F6410' },
+  formaggio: { label: 'Formaggio', color: '#8A68B4', soft: '#EEE7F6', ink: '#5E4385' }
+};
+
+const ICONS = {
+  legumi: '<svg viewBox="0 0 24 24"><path d="M3 15c3-7 13-11 18-9-1 7-10 13-18 9z" fill="currentColor" opacity=".25"/><circle cx="8.5" cy="13" r="2.2" fill="currentColor"/><circle cx="12.5" cy="11" r="2.2" fill="currentColor"/><circle cx="16.5" cy="9" r="2.2" fill="currentColor"/></svg>',
+  pesce: '<svg viewBox="0 0 24 24"><path d="M2 12c3.5-5 9.5-6.5 14.5-3L21 6v12l-4.5-3C11.5 18.5 5.5 17 2 12z" fill="currentColor"/><circle cx="7" cy="11" r="1.2" fill="#fff"/></svg>',
+  carne: '<svg viewBox="0 0 24 24"><path d="M15 2.5a6.5 6.5 0 1 1-3.6 11.9l-3 3a2.3 2.3 0 1 1-3.3 1.4 2.3 2.3 0 1 1 1.4-3.3l3-3A6.5 6.5 0 0 1 15 2.5z" fill="currentColor"/></svg>',
+  uovo: '<svg viewBox="0 0 24 24"><path d="M12 2.5c4 0 7 6.5 7 11a7 7 0 0 1-14 0c0-4.5 3-11 7-11z" fill="currentColor"/><ellipse cx="9.5" cy="10" rx="1.4" ry="2.2" fill="#fff" opacity=".55"/></svg>',
+  formaggio: '<svg viewBox="0 0 24 24"><path d="M2.5 17.5 12 6l9.5 5.5v6z" fill="currentColor"/><circle cx="9" cy="15" r="1.4" fill="#fff" opacity=".7"/><circle cx="15" cy="13.5" r="1.1" fill="#fff" opacity=".7"/><circle cx="17.5" cy="16" r=".9" fill="#fff" opacity=".7"/></svg>'
+};
+
+// reparti della spesa
+const REPARTI = ['Frutta e verdura', 'Pesce', 'Carne', 'Latticini e uova', 'Surgelati', 'Dispensa'];
+
+// catalogo ingredienti: nome -> [reparto, unità, in dispensa di solito?]
+const ITEMS = {
+  'Lenticchie rosse decorticate': ['Dispensa', 'g'],
+  'Ceci secchi': ['Dispensa', 'g'],
+  'Fagioli cannellini secchi': ['Dispensa', 'g'],
+  'Fagioli borlotti secchi': ['Dispensa', 'g'],
+  'Passata di pomodoro senza sale': ['Dispensa', 'g'],
+  'Olio extravergine d\'oliva': ['Dispensa', 'g', true],
+  'Pangrattato': ['Dispensa', 'g', true],
+  'Farina 00': ['Dispensa', 'g', true],
+  'Pasta piccola (ditalini, farfalline, risoni)': ['Dispensa', 'g'],
+  'Couscous': ['Dispensa', 'g'],
+  'Polenta istantanea': ['Dispensa', 'g'],
+  'Riso': ['Dispensa', 'g'],
+  'Pane morbido o pancarré integrale': ['Dispensa', 'g'],
+  'Rosmarino': ['Frutta e verdura', 'qb'],
+  'Prezzemolo': ['Frutta e verdura', 'qb'],
+  'Limone (scorza)': ['Frutta e verdura', 'qb'],
+  'Carote': ['Frutta e verdura', 'g'],
+  'Cipolla': ['Frutta e verdura', 'g'],
+  'Sedano': ['Frutta e verdura', 'g'],
+  'Porro': ['Frutta e verdura', 'g'],
+  'Zucca (pulita)': ['Frutta e verdura', 'g'],
+  'Patate': ['Frutta e verdura', 'g'],
+  'Zucchine': ['Frutta e verdura', 'g'],
+  'Broccoli': ['Frutta e verdura', 'g'],
+  'Cavolfiore': ['Frutta e verdura', 'g'],
+  'Finocchio': ['Frutta e verdura', 'g'],
+  'Mandarini': ['Frutta e verdura', 'pz'],
+  'Pere': ['Frutta e verdura', 'pz'],
+  'Banane': ['Frutta e verdura', 'pz'],
+  'Kiwi': ['Frutta e verdura', 'pz'],
+  'Mele': ['Frutta e verdura', 'pz'],
+  'Arance': ['Frutta e verdura', 'pz'],
+  'Cachi': ['Frutta e verdura', 'pz'],
+  'Filetto di merluzzo': ['Pesce', 'g'],
+  'Filetto di orata': ['Pesce', 'g'],
+  'Filetto di salmone': ['Pesce', 'g'],
+  'Filetto di nasello': ['Pesce', 'g'],
+  'Macinato di tacchino': ['Carne', 'g'],
+  'Macinato di manzo magro': ['Carne', 'g'],
+  'Sovracoscia di pollo disossata': ['Carne', 'g'],
+  'Spezzatino di vitello magro': ['Carne', 'g'],
+  'Uova': ['Latticini e uova', 'pz'],
+  'Ricotta vaccina': ['Latticini e uova', 'g'],
+  'Grana grattugiato': ['Latticini e uova', 'g', true],
+  'Spinaci a cubetti surgelati': ['Surgelati', 'g'],
+  'Piselli fini surgelati': ['Surgelati', 'g'],
+  'Fagiolini surgelati': ['Surgelati', 'g']
+};
+
+// ricette: ingredienti PER 1 PORZIONE (10-11 mesi)
+const RECIPES = [
+  // ---------- SETTIMANA 1 ----------
+  { id: 'L1', cat: 'legumi', week: 1, name: 'Ragù di lenticchie rosse e carote',
+    intro: 'Il "ragù" che non ha bisogno di ammollo: le lenticchie rosse si sciolgono in 20 minuti e diventano un sugo denso, dolce e pieno di ferro.',
+    time: '30 min', active: '10 min', freezer: '2-3 mesi',
+    ing: [['Lenticchie rosse decorticate', 15], ['Carote', 30], ['Cipolla', 8], ['Sedano', 8], ['Passata di pomodoro senza sale', 40], ['Olio extravergine d\'oliva', 5]],
+    steps: ['Trita finemente cipolla, sedano e carota e stufali 5 minuti con un filo d\'olio e due cucchiai d\'acqua.',
+      'Aggiungi le lenticchie sciacquate e la passata, copri con acqua (circa il doppio del volume).',
+      'Cuoci 20 minuti a fuoco basso finché le lenticchie sono disfatte; aggiungi acqua se si asciuga troppo.',
+      'Frulla in parte o schiaccia secondo l\'età: deve restare un sugo denso, che si allunga al momento con un goccio d\'acqua.'],
+    texture: { 10: 'Frullato quasi liscio, con qualche grumo morbido.', 12: 'Lascialo così com\'è: le lenticchie rosse sono già disfatte.' },
+    pairs: 'Pastina, polenta, couscous.',
+    tags: ['Ferro', 'Fibre', 'Vitamina C dal pomodoro'] },
+
+  { id: 'P1', cat: 'pesce', week: 1, name: 'Polpettine di merluzzo e patate',
+    intro: 'Morbide dentro, appena dorate fuori: il primo vero finger food di pesce, che si prende con le mani.',
+    time: '40 min', active: '20 min', freezer: '1-2 mesi',
+    ing: [['Filetto di merluzzo', 40], ['Patate', 40], ['Grana grattugiato', 4], ['Pangrattato', 5], ['Prezzemolo', 0], ['Limone (scorza)', 0], ['Olio extravergine d\'oliva', 3]],
+    steps: ['Lessa le patate con la buccia, poi pelale e schiacciale.',
+      'Cuoci il merluzzo al vapore 8-10 minuti (anche surgelato). Sbriciolalo controllando le spine due volte.',
+      'Impasta pesce, patate, grana, prezzemolo tritato e un po\' di scorza di limone.',
+      'Forma polpettine schiacciate (3 cm), passale nel pangrattato e cuocile in forno a 180 °C per 15 minuti su carta forno con un filo d\'olio.'],
+    texture: { 10: 'Sbriciolate e mescolate con un cucchiaio di verdura o di crema.', 11: 'A pezzetti da prendere con le dita.', 12: 'Intere: le morde da solo.' },
+    pairs: 'Verdura al vapore e pane morbido; spinaci e risoni.',
+    tags: ['Proteine magre', 'Iodio', 'Finger food'] },
+
+  { id: 'C1', cat: 'carne', week: 1, name: 'Polpettine di tacchino e zucchine al pomodoro',
+    intro: 'Cotte direttamente nel sugo: restano umide e tenere, e il sugo condisce il cereale del giorno.',
+    time: '30 min', active: '15 min', freezer: '2-3 mesi',
+    ing: [['Macinato di tacchino', 30], ['Zucchine', 25], ['Pangrattato', 5], ['Grana grattugiato', 3], ['Passata di pomodoro senza sale', 50], ['Olio extravergine d\'oliva', 5]],
+    steps: ['Grattugia la zucchina e strizzala bene in un canovaccio.',
+      'Impasta carne, zucchina, pangrattato e grana. Forma polpettine piccole e leggermente schiacciate.',
+      'Porta a bollore la passata allungata con mezzo bicchiere d\'acqua e un filo d\'olio, adagia le polpettine.',
+      'Cuoci coperto 15 minuti, girandole a metà: devono essere ben cotte anche al centro.'],
+    texture: { 10: 'Sbriciolate nel sugo con la forchetta.', 11: 'A pezzetti piccoli.', 12: 'Intere, tagliate a metà.' },
+    pairs: 'Couscous, farfalline, polenta.',
+    tags: ['Ferro', 'Proteine magre', 'Finger food'] },
+
+  { id: 'J1', cat: 'uovo', week: 1, name: 'Muffin di frittata con porri, carote e grana',
+    intro: 'Frittata al forno negli stampini: niente padella, si congelano benissimo e si scaldano in 40 secondi.',
+    time: '30 min', active: '10 min', freezer: '2 mesi',
+    ing: [['Uova', 1], ['Porro', 15], ['Carote', 20], ['Grana grattugiato', 4], ['Farina 00', 5], ['Olio extravergine d\'oliva', 3]],
+    steps: ['Stufa il porro a rondelle sottili e la carota grattugiata 8 minuti con un filo d\'olio e poca acqua.',
+      'Sbatti le uova con grana e farina, unisci le verdure intiepidite.',
+      'Versa in stampi da muffin in silicone, riempiendoli a metà.',
+      'Forno a 180 °C per 15-18 minuti: il centro deve essere completamente rappreso (stecchino asciutto). Raffredda e congela.'],
+    texture: { 10: 'Sbriciolato e mescolato a un cucchiaio di crema di verdure. Mezza porzione basta.', 11: 'A bastoncini morbidi.', 12: 'Intero, tagliato a spicchi.' },
+    pairs: 'Crema di verdure, pane morbido.',
+    tags: ['Proteine', 'Colina', 'Finger food'], noScale: ['Uova'] },
+
+  // ---------- SETTIMANA 2 ----------
+  { id: 'L2', cat: 'legumi', week: 2, name: 'Vellutata densa di ceci e zucca',
+    intro: 'Densa apposta: in freezer occupa poco e al momento si allunga o si "asciuga" con couscous e crostini.',
+    time: '2 ore (o 40 min con ceci in vetro)', active: '20 min', freezer: '2-3 mesi',
+    ing: [['Ceci secchi', 15], ['Zucca (pulita)', 60], ['Porro', 10], ['Rosmarino', 0], ['Olio extravergine d\'oliva', 5]],
+    steps: ['La sera prima metti i ceci in ammollo (oppure usa ceci in vetro senza sale, 40 g a porzione, ben sciacquati).',
+      'Cuoci i ceci in acqua senza sale con un rametto di rosmarino: 1 ora e mezza, o 25 minuti in pentola a pressione.',
+      'In un\'altra pentola stufa porro e zucca a cubetti 15 minuti con olio e poca acqua.',
+      'Unisci i ceci e un po\' della loro acqua, frulla e passa al passaverdure per eliminare le bucce.'],
+    texture: { 10: 'Liscia.', 11: 'Liscia e densa, mescolata al couscous.', 12: 'Puoi lasciare qualche cecio schiacciato (mai interi).' },
+    pairs: 'Couscous, crostini di pane morbido, riso.',
+    tags: ['Ferro', 'Beta-carotene', 'Fibre'] },
+
+  { id: 'P2', cat: 'pesce', week: 2, name: 'Sugo di orata con pomodoro e zucchine',
+    intro: 'Il sugo di pesce della domenica, in versione mini: il filetto si sbriciola nel pomodoro e condisce la pasta.',
+    time: '30 min', active: '15 min', freezer: '1-2 mesi',
+    ing: [['Filetto di orata', 40], ['Passata di pomodoro senza sale', 40], ['Zucchine', 30], ['Cipolla', 5], ['Olio extravergine d\'oliva', 5]],
+    steps: ['Stufa cipolla e zucchina a cubetti piccolissimi con olio e un po\' d\'acqua per 8 minuti.',
+      'Aggiungi la passata e cuoci 10 minuti.',
+      'Unisci il filetto senza pelle a pezzetti e cuoci 5-6 minuti.',
+      'Sbriciola con la forchetta controllando le spine. Il sugo deve restare denso.'],
+    texture: { 10: 'Frullato grossolanamente.', 11: 'Sbriciolato fine.', 12: 'A pezzetti.' },
+    pairs: 'Farfalline, couscous, risoni.',
+    tags: ['Omega-3', 'Iodio', 'Vitamina C'] },
+
+  { id: 'C2', cat: 'carne', week: 2, name: 'Ragù di manzo e verdure',
+    intro: 'Il ragù di famiglia, senza sale e con tante verdure: cottura lunga e lenta per una carne tenerissima. È la carne rossa della settimana.',
+    time: '1 ora e 15', active: '15 min', freezer: '2-3 mesi',
+    ing: [['Macinato di manzo magro', 30], ['Carote', 20], ['Sedano', 8], ['Cipolla', 8], ['Passata di pomodoro senza sale', 60], ['Olio extravergine d\'oliva', 5]],
+    steps: ['Trita finissime carota, sedano e cipolla e stufale 5 minuti con olio e due cucchiai d\'acqua.',
+      'Aggiungi la carne e sgranala bene con un cucchiaio di legno, senza farla diventare croccante.',
+      'Unisci passata e un bicchiere d\'acqua, copri e cuoci a fuoco basso un\'ora, mescolando ogni tanto.',
+      'Deve risultare morbido e ben amalgamato.'],
+    texture: { 10: 'Qualche secondo di minipimer per rendere la carne fine.', 12: 'Così com\'è.' },
+    pairs: 'Polenta, pasta piccola, risoni.',
+    tags: ['Ferro eme', 'Zinco', 'Carne rossa'] },
+
+  { id: 'J2', cat: 'formaggio', week: 2, name: 'Gnudi di ricotta e spinaci',
+    intro: 'Gnocchetti morbidi senza patate: si congelano crudi e si buttano dal freezer direttamente in acqua bollente. 4 minuti e la cena è pronta.',
+    time: '40 min', active: '30 min', freezer: '2 mesi (crudi)',
+    ing: [['Ricotta vaccina', 40], ['Spinaci a cubetti surgelati', 30], ['Grana grattugiato', 5], ['Farina 00', 10]],
+    steps: ['Cuoci gli spinaci, strizzali molto bene e tritali.',
+      'Mescola con la ricotta ben sgocciolata, il grana e la farina fino ad avere un impasto morbido.',
+      'Forma gnocchetti con due cucchiaini, rotolali nella farina e mettili distanziati su un vassoio infarinato in freezer. Quando sono duri, passali in un sacchetto.',
+      'Al momento: dal freezer in acqua bollente, 3-4 minuti dopo che risalgono. Condisci con olio e un cucchiaio di passata calda.'],
+    texture: { 10: 'Schiacciati con la forchetta.', 11: 'Tagliati a metà.', 12: 'Interi: sono morbidissimi.' },
+    pairs: 'Passata veloce, verdure al vapore.',
+    tags: ['Calcio', 'Ferro', 'Folati'], fresh: 'Si cuociono al momento: 4 minuti.' },
+
+  // ---------- SETTIMANA 3 ----------
+  { id: 'L3', cat: 'legumi', week: 3, name: 'Polpettine di cannellini e patate',
+    intro: 'I legumi in versione finger food: medaglioni schiacciati, morbidi, perfetti per allenare la presa.',
+    time: '1 ora e 30 (o 40 min con fagioli in vetro)', active: '20 min', freezer: '2-3 mesi',
+    ing: [['Fagioli cannellini secchi', 15], ['Patate', 30], ['Grana grattugiato', 4], ['Pangrattato', 5], ['Prezzemolo', 0], ['Olio extravergine d\'oliva', 3]],
+    steps: ['Cannellini in ammollo la sera prima e cotti 1 ora in acqua senza sale (oppure in vetro senza sale, 40 g a porzione).',
+      'Lessa la patata e schiacciala insieme ai fagioli scolati, con grana e prezzemolo tritato.',
+      'Forma medaglioni schiacciati di 3-4 cm e passali nel pangrattato.',
+      'Forno a 180 °C per 15-20 minuti su carta forno con un filo d\'olio, girandoli a metà: devono restare morbidi.'],
+    texture: { 10: 'Sbriciolate e mescolate a un cucchiaio di passata o di crema di verdura.', 11: 'A pezzetti da prendere con le mani.', 12: 'Interi.' },
+    pairs: 'Verdura al vapore e pane; pastina con passata veloce.',
+    tags: ['Ferro', 'Fibre', 'Finger food'] },
+
+  { id: 'P3', cat: 'pesce', week: 3, name: 'Crema di broccoli e salmone',
+    intro: 'Verde e rosa: il broccolo porta vitamina C e calcio, il salmone gli omega-3. Condisce la pasta come un pesto morbido.',
+    time: '30 min', active: '10 min', freezer: '1-2 mesi',
+    ing: [['Filetto di salmone', 35], ['Broccoli', 60], ['Porro', 10], ['Olio extravergine d\'oliva', 5]],
+    steps: ['Cuoci cimette di broccolo e porro al vapore o lessi, 10-12 minuti.',
+      'Cuoci il salmone senza pelle al vapore 8 minuti e controlla le spine.',
+      'Frulla broccoli e porro con un po\' di acqua di cottura e l\'olio: deve venire una crema densa.',
+      'Unisci il salmone sbriciolato (per i 10 mesi frullalo insieme).'],
+    texture: { 10: 'Tutto frullato insieme.', 11: 'Crema con salmone sbriciolato fine.', 12: 'Crema con salmone a scagliette.' },
+    pairs: 'Pasta piccola, riso, polenta.',
+    tags: ['Omega-3', 'Vitamina C', 'Calcio'] },
+
+  { id: 'C3', cat: 'carne', week: 3, name: 'Spezzatino morbido di pollo, carote e patate',
+    intro: 'La sovracoscia è più morbida e saporita del petto: cotta lenta si sfilaccia con la forchetta. Piatto completo, con le patate dentro.',
+    time: '50 min', active: '10 min', freezer: '2-3 mesi',
+    ing: [['Sovracoscia di pollo disossata', 30], ['Carote', 30], ['Patate', 40], ['Cipolla', 5], ['Rosmarino', 0], ['Olio extravergine d\'oliva', 5]],
+    steps: ['Togli pelle e grasso al pollo e taglialo a cubetti.',
+      'Fallo insaporire 3 minuti con cipolla e olio, senza rosolarlo troppo.',
+      'Aggiungi carote e patate a cubetti, il rosmarino e acqua a filo. Copri e cuoci 40 minuti a fuoco basso.',
+      'Il pollo è pronto quando si sfilaccia con la forchetta. Sfilaccialo prima di porzionare.'],
+    texture: { 10: 'Sfilacciato fine e schiacciato con le verdure.', 11: 'Sfilacciato a pezzetti.', 12: 'Cubetti piccoli e morbidi.' },
+    pairs: 'Verdura verde al vapore; pane morbido per la scarpetta.',
+    tags: ['Proteine magre', 'Vitamina A', 'Piatto unico'] },
+
+  { id: 'J3', cat: 'uovo', week: 3, name: 'Pancake salati di uovo e carota',
+    intro: 'Piccoli dischi arancioni da prendere con le mani: il finger food più amato, si scaldano in un minuto.',
+    time: '25 min', active: '25 min', freezer: '2 mesi',
+    ing: [['Uova', 1], ['Carote', 30], ['Farina 00', 15], ['Grana grattugiato', 3], ['Olio extravergine d\'oliva', 3]],
+    steps: ['Grattugia la carota finissima.',
+      'Sbatti l\'uovo con farina, grana, carota e un cucchiaio d\'acqua: l\'impasto deve essere denso.',
+      'In una padella antiaderente appena unta versa cucchiaiate piccole e cuoci 2-3 minuti per lato a fuoco basso, finché sono cotti dentro.',
+      'Congelali separati da carta forno.'],
+    texture: { 10: 'A striscioline morbide. Mezza porzione basta.', 11: 'Interi, li prende da solo.', 12: 'Interi.' },
+    pairs: 'Crema di verdure, verdura al vapore.',
+    tags: ['Proteine', 'Beta-carotene', 'Finger food'], noScale: ['Uova'] },
+
+  // ---------- SETTIMANA 4 ----------
+  { id: 'L4', cat: 'legumi', week: 4, name: 'Crema di borlotti al pomodoro e rosmarino',
+    intro: 'La base della pasta e fagioli: al momento si allunga con acqua e si cuoce la pastina direttamente dentro. Un piatto unico in 8 minuti.',
+    time: '1 ora e 45', active: '15 min', freezer: '2-3 mesi',
+    ing: [['Fagioli borlotti secchi', 15], ['Passata di pomodoro senza sale', 30], ['Carote', 20], ['Sedano', 8], ['Cipolla', 8], ['Rosmarino', 0], ['Olio extravergine d\'oliva', 5]],
+    steps: ['La sera prima metti i borlotti in ammollo.',
+      'Stufa il trito di carota, sedano e cipolla con olio e poca acqua per 5 minuti.',
+      'Aggiungi borlotti scolati, passata, rosmarino e acqua a coprire abbondantemente. Cuoci coperto 1 ora e mezza.',
+      'Passa al passaverdure per togliere le bucce, tenendo la crema densa.'],
+    texture: { 10: 'Passata liscia.', 11: 'Passata, con la pasta cotta dentro.', 12: 'Metà passata e metà fagioli schiacciati.' },
+    pairs: 'Ditalini cotti nella crema, riso, crostini.',
+    tags: ['Ferro', 'Fibre', 'Piatto unico'] },
+
+  { id: 'P4', cat: 'pesce', week: 4, name: 'Nasello in umido al pomodoro con purè',
+    intro: 'Pesce bianco delicatissimo e purè morbido nella stessa vaschetta: basta scaldare.',
+    time: '40 min', active: '20 min', freezer: '1-2 mesi',
+    ing: [['Filetto di nasello', 40], ['Passata di pomodoro senza sale', 40], ['Patate', 60], ['Cipolla', 5], ['Olio extravergine d\'oliva', 5]],
+    steps: ['Lessa le patate e schiacciale con un po\' della loro acqua di cottura e un filo d\'olio (o un goccio del latte di Enea).',
+      'Stufa la cipolla, aggiungi la passata e cuoci 10 minuti.',
+      'Unisci il nasello a pezzi e cuoci 6 minuti. Sbriciolalo controllando le spine.',
+      'Porziona pesce e purè nello stesso contenitore, uno accanto all\'altro.'],
+    texture: { 10: 'Pesce sbriciolato fine dentro il purè.', 11: 'Pesce a scagliette accanto al purè.', 12: 'Pesce a pezzetti.' },
+    pairs: 'Verdura al vapore (fagiolini, spinaci).',
+    tags: ['Proteine magre', 'Iodio', 'Piatto unico'] },
+
+  { id: 'C4', cat: 'carne', week: 4, name: 'Spezzatino di vitello con carote e piselli',
+    intro: 'Cottura lunga finché la carne si sfalda. È la carne rossa della settimana, con i piselli che portano un po\' di dolcezza.',
+    time: '1 ora e 30', active: '15 min', freezer: '2-3 mesi',
+    ing: [['Spezzatino di vitello magro', 30], ['Carote', 25], ['Piselli fini surgelati', 20], ['Cipolla', 5], ['Passata di pomodoro senza sale', 20], ['Olio extravergine d\'oliva', 5]],
+    steps: ['Taglia il vitello a cubetti piccoli e fallo insaporire con cipolla e olio.',
+      'Aggiungi carote a rondelle, passata e acqua a coprire. Coperto, fuoco basso, 1 ora e 15.',
+      'Negli ultimi 15 minuti aggiungi i piselli.',
+      'La carne in pezzi è fibrosa: tritala o sfilacciala sempre prima di porzionare.'],
+    texture: { 10: 'Tritato al mixer con il suo sugo.', 11: 'Sfilacciato fine.', 12: 'Pezzetti piccolissimi, piselli schiacciati.' },
+    pairs: 'Polenta, couscous, risoni.',
+    tags: ['Ferro eme', 'Zinco', 'Carne rossa'] },
+
+  { id: 'J4', cat: 'formaggio', week: 4, name: 'Pasticcio al forno di pastina, cavolfiore e ricotta',
+    intro: 'La "pasta al forno" dei piccoli: cremosa, già porzionata nei pirottini, va dal freezer al forno.',
+    time: '45 min', active: '20 min', freezer: '2 mesi',
+    ing: [['Pasta piccola (ditalini, farfalline, risoni)', 25], ['Cavolfiore', 50], ['Ricotta vaccina', 40], ['Grana grattugiato', 5], ['Olio extravergine d\'oliva', 3]],
+    steps: ['Lessa il cavolfiore a cimette 12 minuti e schiaccialo.',
+      'Cuoci la pasta 3 minuti meno del tempo indicato (finirà di cuocere in forno).',
+      'Mescola pasta, cavolfiore, ricotta, grana e olio.',
+      'Distribuisci in contenitori monoporzione da forno e cuoci a 180 °C per 15 minuti. Raffredda e congela nei contenitori.'],
+    texture: { 10: 'Schiacciato con la forchetta.', 11: 'A forchettate.', 12: 'Così com\'è.' },
+    pairs: 'Verdura al vapore (carote, broccoli).',
+    tags: ['Calcio', 'Piatto unico', 'Vitamina C'] }
+];
+
+// complementi freschi (per 1 porzione)
+const FRESH = {
+  pasta:     { name: 'Pastina o pasta piccola', min: 8,  ing: [['Pasta piccola (ditalini, farfalline, risoni)', 25]], kind: 'cereale' },
+  couscous:  { name: 'Couscous', min: 5, ing: [['Couscous', 25]], kind: 'cereale' },
+  polenta:   { name: 'Polenta morbida', min: 5, ing: [['Polenta istantanea', 25]], kind: 'cereale' },
+  pane:      { name: 'Pane morbido', min: 0, ing: [['Pane morbido o pancarré integrale', 25]], kind: 'cereale' },
+  riso:      { name: 'Riso', min: 15, ing: [['Riso', 25]], kind: 'cereale' },
+  carote:    { name: 'Carote al vapore', min: 10, ing: [['Carote', 50]], kind: 'verdura' },
+  spinaci:   { name: 'Spinaci con un filo d\'olio', min: 6, ing: [['Spinaci a cubetti surgelati', 50]], kind: 'verdura' },
+  fagiolini: { name: 'Fagiolini al vapore', min: 10, ing: [['Fagiolini surgelati', 50]], kind: 'verdura' },
+  zucchine:  { name: 'Crema veloce di zucchine', min: 10, ing: [['Zucchine', 60]], kind: 'verdura' },
+  zucca:     { name: 'Zucca al vapore schiacciata', min: 10, ing: [['Zucca (pulita)', 60]], kind: 'verdura' },
+  finocchio: { name: 'Finocchio stufato', min: 10, ing: [['Finocchio', 50]], kind: 'verdura' },
+  broccoli:  { name: 'Broccoli al vapore', min: 10, ing: [['Broccoli', 50]], kind: 'verdura' }
+};
+
+const FRUIT = {
+  mandarino: { name: 'Mandarino a spicchi pelati', item: 'Mandarini', q: 1 },
+  pera:      { name: 'Pera grattugiata o a pezzetti', item: 'Pere', q: 0.5 },
+  banana:    { name: 'Banana schiacciata', item: 'Banane', q: 0.5 },
+  kiwi:      { name: 'Kiwi a pezzetti', item: 'Kiwi', q: 1 },
+  mela:      { name: 'Mela cotta o grattugiata', item: 'Mele', q: 0.5 },
+  arancia:   { name: 'Arancia a spicchi pelati', item: 'Arance', q: 0.5 },
+  cachi:     { name: 'Cachi maturo al cucchiaio', item: 'Cachi', q: 0.5 }
+};
+
+const SLOTS = [
+  { d: 'Lunedì',    m: 'Cena' },
+  { d: 'Martedì',   m: 'Cena' },
+  { d: 'Mercoledì', m: 'Cena' },
+  { d: 'Giovedì',   m: 'Cena' },
+  { d: 'Venerdì',   m: 'Cena' },
+  { d: 'Sabato',    m: 'Pranzo' },
+  { d: 'Sabato',    m: 'Cena' },
+  { d: 'Domenica',  m: 'Pranzo' },
+  { d: 'Domenica',  m: 'Cena' }
+];
+
+// menu: 4 settimane x 9 pasti  [ricetta, [complementi freschi], frutta]
+const MENU = {
+  1: [['L1', ['pasta'], 'mandarino'], ['P1', ['carote', 'pane'], 'pera'], ['C1', ['couscous'], 'banana'], ['L1', ['polenta'], 'kiwi'], ['J1', ['zucchine', 'pane'], 'mela'],
+      ['P1', ['spinaci', 'pasta'], 'pera'], ['L1', ['couscous'], 'arancia'], ['C1', ['pasta', 'fagiolini'], 'cachi'], ['J1', ['zucca', 'pane'], 'mela']],
+  2: [['L2', ['couscous'], 'arancia'], ['P2', ['pasta'], 'pera'], ['C2', ['polenta'], 'banana'], ['L2', ['pane', 'carote'], 'kiwi'], ['J2', ['finocchio'], 'mandarino'],
+      ['P2', ['couscous'], 'mela'], ['L2', ['riso'], 'arancia'], ['C2', ['pasta', 'finocchio'], 'cachi'], ['J2', ['carote'], 'mela']],
+  3: [['L3', ['carote', 'pane'], 'mandarino'], ['P3', ['pasta'], 'pera'], ['C3', ['fagiolini'], 'banana'], ['L3', ['spinaci', 'couscous'], 'kiwi'], ['J3', ['zucca'], 'mela'],
+      ['P3', ['riso'], 'pera'], ['L3', ['finocchio', 'pane'], 'arancia'], ['C3', ['zucchine'], 'cachi'], ['J3', ['spinaci', 'pane'], 'mela']],
+  4: [['L4', ['pasta'], 'arancia'], ['P4', ['fagiolini'], 'pera'], ['C4', ['polenta'], 'banana'], ['L4', ['riso'], 'kiwi'], ['J4', ['carote'], 'mandarino'],
+      ['P4', ['spinaci'], 'mela'], ['L4', ['pasta'], 'arancia'], ['C4', ['couscous'], 'cachi'], ['J4', ['broccoli'], 'mela']]
+};
+
+// piano della sessione di cucina per settimana
+const SESSIONS = {
+  1: { total: 'circa 1 ora e 30', before: 'Nessun ammollo: le lenticchie rosse non ne hanno bisogno.',
+       steps: [['0:00', 'Forno a 180 °C. Patate per le polpettine di merluzzo a lessare. Trito di carota, sedano e cipolla per il ragù di lenticchie.'],
+               ['0:10', 'Ragù di lenticchie sul fuoco (20-25 minuti).'],
+               ['0:15', 'Merluzzo al vapore sopra le patate. Intanto impasta le polpettine di tacchino e mettile a cuocere nella passata (15 minuti).'],
+               ['0:35', 'Impasta le polpettine di merluzzo e infornale (15 minuti). In padella porri e carote per i muffin.'],
+               ['0:50', 'Muffin di frittata in forno (15-18 minuti).'],
+               ['1:10', 'Frulla o schiaccia secondo l\'età. Porziona tutto in contenitori bassi e lascia raffreddare.'],
+               ['1:30', 'Etichette (piatto + data) e in freezer. Solo la porzione di lunedì resta in frigo.']] },
+  2: { total: 'circa 2 ore (1 ora e 15 con ceci in vetro)', before: 'La sera prima: ceci in ammollo, oppure comprate ceci in vetro senza sale.',
+       steps: [['0:00', 'Ceci sul fuoco con il rosmarino. Ragù di manzo: trito di verdure, carne sgranata, poi passata e fuoco basso per un\'ora.'],
+               ['0:20', 'Zucca e porro stufati per la vellutata. In un\'altra padella gli spinaci per gli gnudi.'],
+               ['0:35', 'Strizza gli spinaci e prepara l\'impasto degli gnudi. Forma gli gnocchetti e mettili in freezer sul vassoio infarinato.'],
+               ['1:00', 'Sugo di orata e zucchine (20 minuti).'],
+               ['1:30', 'Ceci pronti: frullali con zucca e porro e passali al passaverdure.'],
+               ['1:45', 'Porziona, raffredda, etichetta, freezer. Gli gnudi passano dal vassoio al sacchetto.']] },
+  3: { total: 'circa 1 ora e 45', before: 'La sera prima: cannellini in ammollo, oppure cannellini in vetro senza sale.',
+       steps: [['0:00', 'Cannellini sul fuoco (1 ora) e patate a lessare. Spezzatino di pollo sul fuoco (40 minuti).'],
+               ['0:15', 'Broccoli e porro al vapore, con il salmone sopra negli ultimi 8 minuti.'],
+               ['0:35', 'Frulla la crema di broccoli e unisci il salmone.'],
+               ['0:45', 'Pancake salati in padella, a gruppi (20 minuti).'],
+               ['1:05', 'Cannellini pronti: impasta le polpettine con le patate e inforna a 180 °C (18 minuti).'],
+               ['1:30', 'Sfilaccia il pollo. Porziona tutto, raffredda, etichetta, freezer.']] },
+  4: { total: 'circa 2 ore', before: 'La sera prima: borlotti in ammollo.',
+       steps: [['0:00', 'Borlotti con trito e passata sul fuoco (1 ora e 30). Spezzatino di vitello sul fuoco (1 ora e 15).'],
+               ['0:15', 'Patate per il purè e cavolfiore a lessare. Forno a 180 °C.'],
+               ['0:35', 'Pasta per il pasticcio, al dente. Mescola con cavolfiore e ricotta, nei pirottini e in forno (15 minuti).'],
+               ['0:55', 'Nasello in umido (15 minuti) e purè.'],
+               ['1:15', 'Piselli nello spezzatino.'],
+               ['1:35', 'Passa i borlotti, trita il vitello. Porziona tutto, raffredda, etichetta, freezer.']] }
+};
+
+// ====== APP ======
+const R = Object.fromEntries(RECIPES.map(r => [r.id, r]));
+const state = { tab: 'settimana', week: 1, age: '10', filter: 'all', shopWeek: 1, double: false, cookWeek: 1, checked: new Set() };
+const $ = s => document.querySelector(s);
+const DAYS = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
+const VITC = ['mandarino', 'arancia', 'kiwi'];
+const mult = () => state.age === '12' ? 1.25 : 1;
+const catVars = c => `--c:${CATS[c].color};--s:${CATS[c].soft};--k:${CATS[c].ink}`;
+const SVG = {
+  snow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4 7l16 10M20 7 4 17M9 3.5 12 6l3-2.5M9 20.5 12 18l3 2.5"/></svg>',
+  leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19l7-7"/></svg>',
+  apple: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 7c-2-1.5-7-1.5-7 4.5C5 16 8 21 10 21c1 0 1.2-.5 2-.5s1 .5 2 .5c2 0 5-5 5-9.5C19 5.5 14 5.5 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+};
+
+function unitOf(name) { return (ITEMS[name] || ['Dispensa', 'g'])[1]; }
+function scaled(recipe, name, q) {
+  const u = unitOf(name);
+  if (u === 'qb' || u === 'pz') return q;
+  if (recipe && recipe.noScale && recipe.noScale.includes(name)) return q;
+  return q * mult();
+}
+function rg(x) { if (x <= 0) return 0; if (x < 12) return Math.round(x); return Math.round(x / 5) * 5; }
+function fmtQ(name, q, shop) {
+  const u = unitOf(name);
+  if (u === 'qb') return 'q.b.';
+  if (u === 'pz') {
+    if (shop) return Math.ceil(q) + (Math.ceil(q) === 1 ? ' pz' : ' pz');
+    return (q === 0.5 ? '½' : String(q).replace('.', ','));
+  }
+  if (shop) { const v = q >= 200 ? Math.ceil(q / 10) * 10 : Math.ceil(q / 5) * 5; return v >= 1000 ? (v / 1000).toFixed(2).replace('.', ',').replace(/0$/, '') + ' kg' : v + ' g'; }
+  return rg(q) + ' g';
+}
+function slotsOf(w) { return MENU[w].map((m, i) => ({ i, r: R[m[0]], fresh: m[1], fruit: m[2], ...SLOTS[i] })); }
+function prevSlot(w, i) { if (i > 0) return MENU[w][i - 1]; const pw = w === 1 ? 4 : w - 1; return MENU[pw][8]; }
+function freshMin(s) { const m = Math.max(0, ...s.fresh.map(f => FRESH[f].min)); return s.r.id === 'J2' ? Math.max(m, 8) : m; }
+function thawText(s) {
+  if (s.r.id === 'J2') return 'Dal freezer in pentola';
+  if (s.i === 0) return 'In frigo dalla sessione';
+  if (s.d === 'Sabato') return 'Venerdì sera in frigo';
+  if (s.d === 'Domenica') return 'Sabato sera in frigo';
+  return DAYS[DAYS.indexOf(s.d) - 1] + ' sera in frigo';
+}
+
+// ---------- tabs & globals ----------
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  state.tab = b.dataset.tab;
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('section.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + state.tab));
+  window.scrollTo({ top: document.querySelector('nav.tabs').offsetTop, behavior: 'smooth' });
+});
+document.querySelectorAll('#ageSeg button').forEach(b => b.onclick = () => {
+  state.age = b.dataset.age;
+  document.querySelectorAll('#ageSeg button').forEach(x => x.classList.toggle('on', x === b));
+  renderAll();
+});
+
+function legendHTML() {
+  return Object.entries(CATS).map(([k, c]) => `<span><i style="background:${c.color}"></i>${c.label}</span>`).join('') +
+    '<span style="margin-left:auto">Carne rossa segnata con <b style="color:#8E3A25">&#9679;</b></span>';
+}
+function weekPills(el, cur, cb) {
+  el.innerHTML = [1, 2, 3, 4].map(w => {
+    const dots = ['L', 'P', 'C', 'J'].map(p => { const r = RECIPES.find(x => x.week === w && x.id[0] === p); return `<i style="background:${CATS[r.cat].color}"></i>`; }).join('');
+    return `<button class="pill ${w === cur ? 'on' : ''}" data-w="${w}">Settimana ${w}<span class="dots">${dots}</span></button>`;
+  }).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => cb(+b.dataset.w));
+}
+
+// ---------- SETTIMANA ----------
+function renderWeek() {
+  const w = state.week;
+  $('#wkTitle').textContent = 'Settimana ' + w;
+  weekPills($('#wkPills'), w, x => { state.week = x; renderWeek(); });
+  $('#legend').innerHTML = legendHTML();
+  const slots = slotsOf(w);
+  $('#weekGrid').innerHTML = DAYS.map(d => {
+    const ds = slots.filter(s => s.d === d);
+    const we = d === 'Sabato' || d === 'Domenica';
+    return `<div class="day ${we ? 'we' : ''}"><h3>${d}<small>${we ? 'pranzo e cena' : 'cena'}</small></h3><div class="stack">${ds.map(mealCard).join('')}</div></div>`;
+  }).join('');
+  document.querySelectorAll('#weekGrid .meal').forEach(el => el.onclick = () => openRecipe(el.dataset.r));
+  renderBalance(slots); renderChecks(w, slots);
+}
+function mealCard(s) {
+  const r = s.r, c = CATS[r.cat];
+  const red = r.tags.includes('Carne rossa') ? ' <b style="color:#8E3A25" title="Carne rossa">&#9679;</b>' : '';
+  const fresh = s.fresh.map(f => FRESH[f].name).join(' + ');
+  const extra = r.fresh ? `<div class="mrow">${SVG.leaf}<span>${r.fresh}</span></div>` : '';
+  return `<article class="meal" data-r="${r.id}" style="${catVars(r.cat)}">
+    <div class="meal-top"><span class="ico">${ICONS[r.cat]}</span>${c.label}${red}<span class="when">${s.m}</span></div>
+    <div class="meal-body">
+      <h4>${r.name}</h4>
+      <div class="mrow">${SVG.snow}<span><b>Base dal freezer</b></span></div>
+      ${extra}
+      ${fresh ? `<div class="mrow">${SVG.leaf}<span>+ ${fresh} <span class="chip-min">${freshMin(s)} min</span></span></div>` : ''}
+      <div class="mrow">${SVG.apple}<span>${FRUIT[s.fruit].name}</span></div>
+      <div class="foot"><span style="display:flex;gap:5px;align-items:center"><span style="width:13px;height:13px;display:inline-flex;color:#9DB5C9">${SVG.snow}</span>${thawText(s)}</span></div>
+    </div></article>`;
+}
+function renderBalance(slots) {
+  const groups = [['legumi', [3, 3], '3 su 9 · obiettivo 3'], ['pesce', [2, 2], '2 su 9 · obiettivo 2'], ['carne', [2, 2], '2 su 9 · max 2'], ['uovo', [0, 2], 'alterna col formaggio'], ['formaggio', [0, 2], 'alterna con l\'uovo']];
+  $('#balance').innerHTML = groups.map(([k, , t]) => {
+    const n = slots.filter(s => s.r.cat === k).length;
+    const blocks = Array.from({ length: 9 }, (_, i) => `<i style="${i < n ? 'background:' + CATS[k].color : ''}"></i>`).join('');
+    return `<div class="bal-row"><span class="nm" style="color:${CATS[k].ink}"><i style="color:${CATS[k].color}">${ICONS[k]}</i>${CATS[k].label} <span style="color:var(--muted);font-weight:500">${n}</span></span><div class="blocks">${blocks}</div><span class="tg">${t}</span></div>`;
+  }).join('');
+}
+function checksFor(w) {
+  const slots = slotsOf(w);
+  const out = [];
+  let consec = [];
+  slots.forEach(s => { const p = prevSlot(w, s.i); if (R[p[0]].cat === s.r.cat) consec.push(s.d + ' ' + s.m.toLowerCase()); });
+  out.push([consec.length === 0, 'Mai la stessa fonte proteica in due pasti di fila', consec.length ? 'Da sistemare: ' + consec.join(', ') : 'Controllato anche il passaggio dalla settimana precedente']);
+  let same = slots.filter(s => s.i > 0 && MENU[w][s.i - 1][0] === s.r.id).length;
+  out.push([same === 0, 'La stessa base non torna nel pasto successivo', 'Ogni base è distanziata di almeno un pasto']);
+  const red = slots.filter(s => s.r.tags.includes('Carne rossa')).length;
+  out.push([red <= 2 && new Set(slots.filter(s => s.r.tags.includes('Carne rossa')).map(s => s.r.id)).size <= 1, 'Carne rossa al massimo una ricetta a settimana', red ? 'Questa settimana: ' + slots.find(s => s.r.tags.includes('Carne rossa')).r.name.toLowerCase() : 'Questa settimana solo carne bianca']);
+  const leg = slots.filter(s => s.r.cat === 'legumi');
+  out.push([leg.length >= 3, 'Legumi almeno 3 volte', leg.length + ' pasti di legumi']);
+  const vc = leg.filter(s => VITC.includes(s.fruit)).length;
+  out.push([vc === leg.length, 'Legumi abbinati a frutta con vitamina C', vc + ' su ' + leg.length + ' con agrumi o kiwi']);
+  const cer = slots.map(s => s.fresh.find(f => FRESH[f].kind === 'cereale') || null);
+  let cdup = 0; cer.forEach((c, i) => { if (i && c && c === cer[i - 1]) cdup++; });
+  out.push([cdup === 0, 'Cereale diverso tra pasti vicini', 'Pastina, couscous, polenta, pane, riso a rotazione']);
+  let fdup = 0; slots.forEach(s => { if (s.i && s.fruit === MENU[w][s.i - 1][2]) fdup++; });
+  out.push([fdup === 0, 'Frutta sempre diversa da un pasto all\'altro', 'Di stagione: agrumi, kiwi, pere, mele, cachi, banane']);
+  const maxMin = Math.max(...slots.map(freshMin));
+  out.push([maxMin <= 15, 'La sera al massimo 15 minuti', 'Il complemento più lungo richiede ' + maxMin + ' minuti']);
+  return out;
+}
+function renderChecks(w) {
+  $('#checks').innerHTML = checksFor(w).map(([ok, t, d]) => `<li><span class="st ${ok ? '' : 'no'}">${ok ? '&#10003;' : '!'}</span><div>${t}<small>${d}</small></div></li>`).join('');
+}
+
+// ---------- MESE ----------
+function renderMonth() {
+  $('#legend2').innerHTML = legendHTML();
+  let h = '<div></div>' + SLOTS.map(s => `<div class="h">${s.d.slice(0, 3)}<small>${s.m}</small></div>`).join('');
+  [1, 2, 3, 4].forEach(w => {
+    h += `<div class="wk">Sett. ${w}<small>${SESSIONS[w].total.replace('circa ', '')}</small></div>`;
+    slotsOf(w).forEach(s => {
+      const red = s.r.tags.includes('Carne rossa') ? ' &#9679;' : '';
+      h += `<div class="cell" data-r="${s.r.id}" style="${catVars(s.r.cat)}">${s.r.name}${red}<small>+ ${s.fresh.map(f => FRESH[f].name.toLowerCase()).join(', ') || 'niente'}</small></div>`;
+    });
+  });
+  $('#mgrid').innerHTML = h;
+  document.querySelectorAll('#mgrid .cell').forEach(el => el.onclick = () => openRecipe(el.dataset.r));
+  $('#mfoot').innerHTML = [1, 2, 3, 4].map(w => `<div class="mcard"><h4>Settimana ${w}</h4><ul>${RECIPES.filter(r => r.week === w).map(r => `<li><i style="color:${CATS[r.cat].color}">${ICONS[r.cat]}</i><span>${r.name} <span style="color:var(--muted)">×${MENU[w].filter(m => m[0] === r.id).length}</span></span></li>`).join('')}</ul></div>`).join('');
+}
+
+// ---------- PIATTI ----------
+function renderRecipes() {
+  const fl = [['all', 'Tutti'], ...Object.entries(CATS).map(([k, c]) => [k, c.label])];
+  $('#fPills').innerHTML = fl.map(([k, l]) => `<button class="pill ${state.filter === k ? 'on' : ''}" data-f="${k}">${k !== 'all' ? `<span class="dots"><i style="background:${CATS[k].color}"></i></span>` : ''}${l}</button>`).join('');
+  document.querySelectorAll('#fPills button').forEach(b => b.onclick = () => { state.filter = b.dataset.f; renderRecipes(); });
+  const list = RECIPES.filter(r => state.filter === 'all' || r.cat === state.filter);
+  $('#rgrid').innerHTML = list.map(r => `<article class="rcard" data-r="${r.id}" style="${catVars(r.cat)}">
+    <div class="art"><span class="wb">Settimana ${r.week}</span><span class="ct">${CATS[r.cat].label}</span><span class="big">${ICONS[r.cat]}</span></div>
+    <div class="bd"><h4>${r.name}</h4><p>${r.intro}</p>
+    <div class="meta"><span class="tag">${r.time}</span><span class="tag">freezer ${r.freezer}</span>${r.tags.slice(0, 2).map(t => `<span class="tag c">${t}</span>`).join('')}</div></div></article>`).join('');
+  document.querySelectorAll('#rgrid .rcard').forEach(el => el.onclick = () => openRecipe(el.dataset.r));
+  $('#fgrid').innerHTML = Object.values(FRESH).map(f => `<div class="fitem"><b style="font-weight:600">${f.name}</b><span>${f.min ? f.min + ' min' : 'pronto'}</span></div>`).join('');
+}
+
+function openRecipe(id) {
+  const r = R[id], c = CATS[r.cat];
+  const uses = MENU[r.week].map((m, i) => [m, SLOTS[i]]).filter(([m]) => m[0] === id);
+  const n = uses.length;
+  const ing = r.ing.map(([name, q]) => {
+    const one = scaled(r, name, q);
+    return `<tr><td>${name}</td><td class="q">${fmtQ(name, one)}</td><td class="t">${unitOf(name) === 'qb' ? '' : fmtQ(name, one * n)}</td></tr>`;
+  }).join('');
+  const t = r.texture, ageKeys = [['10', '10 mesi'], ['11', '11 mesi'], ['12', '12+ mesi']];
+  const tex = ageKeys.map(([k, l]) => {
+    const txt = t[k] || (k === '11' ? t['10'] : t['12'] || t['10']);
+    const on = (state.age === '12' && k === '12') || (state.age === '10' && k !== '12');
+    return `<div class="${on ? 'on' : ''}"><b>${l}</b><span>${txt}</span></div>`;
+  }).join('');
+  const thaw = id === 'J2' ? 'Non serve scongelarli: dal freezer direttamente in acqua bollente.' : 'La sera prima dal freezer al frigo. In alternativa microonde a funzione scongelamento o bagnomaria.';
+  $('#modal').innerHTML = `<div class="mh" style="${catVars(r.cat)}">
+      <button class="x" aria-label="Chiudi">&times;</button><span class="big">${ICONS[r.cat]}</span>
+      <span class="ct">${c.label} &middot; Settimana ${r.week}</span><h3>${r.name}</h3><p>${r.intro}</p>
+      <div class="meta"><span class="tag">Tempo ${r.time}</span><span class="tag">Attivo ${r.active}</span><span class="tag">Freezer ${r.freezer}</span>${r.tags.map(x => `<span class="tag">${x}</span>`).join('')}</div>
+    </div>
+    <div class="mb" style="${catVars(r.cat)}">
+      <div>
+        <h5>Ingredienti &middot; ${state.age === '12' ? '12+ mesi' : '10-11 mesi'}</h5>
+        <table class="ing"><tr><th></th><th>1 porzione</th><th>${n} porzioni</th></tr>${ing}</table>
+        <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">Niente sale. Olio a crudo extra al momento di servire.</p>
+        <div class="box"><h5 style="margin-bottom:6px">Nel menu</h5><div class="inmenu">${uses.map(([m, s]) => `<span><b>${s.d} ${s.m.toLowerCase()}</b>+ ${m[1].map(f => FRESH[f].name.toLowerCase()).join(', ') || 'niente'}</span>`).join('')}</div></div>
+        <div class="box"><h5 style="margin-bottom:6px">Conservazione</h5><ul><li>Freezer: ${r.freezer}, in monoporzione con data.</li><li>${thaw}</li><li>Scaldare finché è fumante al centro, poi far intiepidire. Mai ricongelare.</li></ul></div>
+      </div>
+      <div>
+        <h5>Procedimento</h5>
+        <ol class="steps">${r.steps.map(s => `<li><span>${s}</span></li>`).join('')}</ol>
+        <h5 style="margin-top:22px">Consistenza per età</h5>
+        <div class="tex">${tex}</div>
+        <div class="box"><b>Si abbina a:</b> ${r.pairs}</div>
+      </div>
+    </div>`;
+  $('#ov').classList.add('on');
+  document.body.style.overflow = 'hidden';
+  $('#modal .x').onclick = closeModal;
+}
+function closeModal() { $('#ov').classList.remove('on'); document.body.style.overflow = ''; }
+$('#ov').onclick = e => { if (e.target.id === 'ov') closeModal(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ---------- SPESA ----------
+const HINTS = {
+  'Lenticchie rosse decorticate': 'Non serve l\'ammollo',
+  'Ceci secchi': 'Oppure ceci in vetro senza sale aggiunto (circa 40 g cotti a porzione)',
+  'Fagioli cannellini secchi': 'Oppure cannellini in vetro senza sale aggiunto',
+  'Fagioli borlotti secchi': 'Da mettere in ammollo la sera prima',
+  'Filetto di merluzzo': 'Va benissimo surgelato',
+  'Filetto di orata': 'Fatevi sfilettare un\'orata al banco, senza pelle',
+  'Filetto di salmone': 'Senza pelle; controllate le spine',
+  'Filetto di nasello': 'Anche surgelato',
+  'Macinato di manzo magro': 'Chiedetelo macinato al momento',
+  'Spezzatino di vitello magro': 'Taglio tenero, senza nervi',
+  'Sovracoscia di pollo disossata': 'Più morbida del petto',
+  'Zucca (pulita)': 'Peso già pulita: con buccia e semi comprate circa il doppio',
+  'Passata di pomodoro senza sale': 'Controllate in etichetta: nessun sale aggiunto',
+  'Pane morbido o pancarré integrale': 'Congelatelo a fette',
+  'Ricotta vaccina': 'Ben sgocciolata'
+};
+function shoppingFor(w) {
+  const tot = {};
+  const add = (name, q) => { tot[name] = (tot[name] || 0) + q; };
+  const bm = state.double ? 2 : 1;
+  MENU[w].forEach(([rid, fresh, fruit]) => {
+    const r = R[rid];
+    r.ing.forEach(([n, q]) => add(n, scaled(r, n, q) * bm));
+    fresh.forEach(f => FRESH[f].ing.forEach(([n, q]) => add(n, scaled(null, n, q))));
+    add(FRUIT[fruit].item, FRUIT[fruit].q);
+  });
+  const by = {};
+  Object.entries(tot).forEach(([n, q]) => { const rep = ITEMS[n][0]; (by[rep] = by[rep] || []).push([n, q]); });
+  return by;
+}
+function renderShop() {
+  const w = state.shopWeek;
+  $('#shopTitle').textContent = 'Lista della spesa · Settimana ' + w;
+  weekPills($('#shopPills'), w, x => { state.shopWeek = x; renderShop(); });
+  $('#dbl').classList.toggle('on', state.double);
+  const by = shoppingFor(w);
+  $('#shop').innerHTML = REPARTI.filter(rp => by[rp]).map(rp => {
+    const items = by[rp].sort((a, b) => a[0].localeCompare(b[0], 'it'));
+    return `<div class="rep"><h4>${rp}<span>${items.length} ${items.length === 1 ? 'voce' : 'voci'}</span></h4>${items.map(([n, q]) => {
+      const key = w + '|' + n; const home = ITEMS[n][2];
+      return `<div class="it ${state.checked.has(key) ? 'done' : ''}" data-k="${key}"><span class="cb"></span><span class="nm">${n}${home ? '<span class="home">di solito in casa</span>' : ''}${HINTS[n] ? `<small>${HINTS[n]}</small>` : ''}</span><span class="q">${fmtQ(n, q, true)}</span></div>`;
+    }).join('')}</div>`;
+  }).join('');
+  document.querySelectorAll('#shop .it').forEach(el => el.onclick = () => {
+    const k = el.dataset.k; state.checked.has(k) ? state.checked.delete(k) : state.checked.add(k);
+    el.classList.toggle('done'); updateProg();
+  });
+  updateProg();
+}
+function updateProg() {
+  const all = document.querySelectorAll('#shop .it').length, done = document.querySelectorAll('#shop .it.done').length;
+  $('#prog').style.width = (all ? done / all * 100 : 0) + '%';
+  $('#progTxt').textContent = done + ' di ' + all;
+}
+$('#dbl').onclick = () => { state.double = !state.double; renderShop(); };
+$('#copyBtn').onclick = () => {
+  const w = state.shopWeek, by = shoppingFor(w);
+  let txt = `Spesa Enea · Settimana ${w}${state.double ? ' (doppia dose)' : ''}\n`;
+  REPARTI.filter(rp => by[rp]).forEach(rp => {
+    txt += `\n${rp.toUpperCase()}\n`;
+    by[rp].sort((a, b) => a[0].localeCompare(b[0], 'it')).forEach(([n, q]) => { if (!state.checked.has(w + '|' + n)) txt += `- ${n}: ${fmtQ(n, q, true)}\n`; });
+  });
+  const done = () => toast('Lista copiata: incollala dove vuoi');
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, () => fallbackCopy(txt, done));
+  else fallbackCopy(txt, done);
+};
+function fallbackCopy(txt, cb) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); cb(); } catch (e) { } ta.remove(); }
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); }
+
+// ---------- CUCINA ----------
+function renderCook() {
+  const w = state.cookWeek, S = SESSIONS[w];
+  $('#cookTitle').textContent = 'Sessione di cucina · Settimana ' + w;
+  weekPills($('#cookPills'), w, x => { state.cookWeek = x; renderCook(); });
+  $('#cookTot').textContent = 'Durata ' + S.total + '. Prepara le basi da lunedì a domenica.';
+  $('#cookBefore').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Prima.</b> ${S.before}</div>`;
+  $('#tl').innerHTML = S.steps.map(([t, s]) => `<li><span class="t"><span>${t}</span></span><span>${s}</span></li>`).join('');
+  const rs = RECIPES.filter(r => r.week === w);
+  $('#four').innerHTML = rs.map(r => { const n = MENU[w].filter(m => m[0] === r.id).length; return `<div data-r="${r.id}" style="${catVars(r.cat)}">${r.name}<small>${n} porzioni${state.double ? ' + ' + n + ' di scorta' : ''} &middot; ${r.time}</small></div>`; }).join('');
+  document.querySelectorAll('#four div').forEach(el => el.onclick = () => openRecipe(el.dataset.r));
+  const slots = slotsOf(w);
+  const rows = [['Domenica (sessione)', slots.filter(s => s.i === 0), 'tieni in frigo']];
+  ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'].forEach((d, i) => {
+    const next = DAYS[i + 1];
+    rows.push([d + ' sera', slots.filter(s => s.d === next), 'sposta in frigo']);
+  });
+  $('#thaw').innerHTML = rows.map(([d, ss]) => `<tr><td>${d}</td><td>${ss.map(s => s.r.id === 'J2' ? `<div><span class="dot" style="background:${CATS[s.r.cat].color}"></span>${s.r.name} <span style="color:var(--muted)">(${s.m.toLowerCase()}): niente, va in pentola da surgelato</span></div>` : `<div><span class="dot" style="background:${CATS[s.r.cat].color}"></span>${s.r.name} <span style="color:var(--muted)">(${s.d.toLowerCase()} ${s.m.toLowerCase()})</span></div>`).join('')}</td></tr>`).join('');
+}
+
+// ---------- PERCHE (evidenzia età) ----------
+function renderWhy() {
+  document.querySelectorAll('#portions [data-a]').forEach(td => td.classList.toggle('hl', td.dataset.a === state.age));
+  document.querySelectorAll('#growth .gstep').forEach(g => g.classList.toggle('now', state.age === '12' ? g.dataset.a === '12' : g.dataset.a === '10'));
+}
+
+function renderAll() { renderWeek(); renderMonth(); renderRecipes(); renderShop(); renderCook(); renderWhy(); }
+renderAll();
+
+</script>
+</body>
+</html>
