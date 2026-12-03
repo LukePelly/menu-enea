@@ -993,6 +993,7 @@ document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
   state.tab = b.dataset.tab;
   document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
   document.querySelectorAll('section.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + state.tab));
+  if (state.tab === 'settimana') equalizeMeals();
   window.scrollTo({ top: document.querySelector('nav.tabs').offsetTop, behavior: 'smooth' });
 });
 document.querySelectorAll('#ageSeg button').forEach(b => b.onclick = () => {
@@ -1027,7 +1028,18 @@ function renderWeek() {
   }).join('');
   document.querySelectorAll('#weekGrid .meal').forEach(el => el.onclick = () => openRecipe(el.dataset.r));
   renderBalance(slots); renderChecks(w, slots);
+  equalizeMeals();
 }
+function equalizeMeals() {
+  const cards = [...document.querySelectorAll('#weekGrid .meal')];
+  cards.forEach(c => c.style.height = '');
+  if (window.innerWidth <= 560) return;
+  const max = Math.max(0, ...cards.map(c => c.offsetHeight));
+  if (!max) return;
+  cards.forEach(c => c.style.height = max + 'px');
+}
+window.addEventListener('resize', equalizeMeals);
+if (document.fonts) document.fonts.ready.then(equalizeMeals);
 function mealCard(s) {
   const r = s.r, c = CATS[r.cat];
   const red = r.tags.includes('Carne rossa') ? ' <b style="color:#8E3A25" title="Carne rossa">&#9679;</b>' : '';
