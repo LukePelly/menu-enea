@@ -220,6 +220,14 @@ ol.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;
 .four{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .four div{background:var(--s);color:var(--k);border-radius:14px;padding:12px 13px;font-size:13.5px;font-weight:600;cursor:pointer;line-height:1.3}
 .four div small{display:block;font-weight:500;margin-top:4px;opacity:.85}
+.rpr{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rpr .rc{border-radius:14px;padding:14px 16px;background:var(--s);color:var(--k)}
+.rpr .rc h4{margin:0 0 2px;font-size:15.5px;cursor:pointer}
+.rpr .rc .n{font-size:12.5px;opacity:.85;margin-bottom:8px}
+.rpr .rc table{width:100%;border-collapse:collapse;font-size:13px;color:var(--ink)}
+.rpr .rc td{padding:2px 0;border-bottom:1px dashed rgba(0,0,0,.08)}
+.rpr .rc td.q{text-align:right;font-weight:600;white-space:nowrap;padding-left:10px}
+.rpr .rc p{margin:9px 0 0;font-size:13.5px;color:var(--ink)}
 .thaw{width:100%;border-collapse:collapse;font-size:14px}
 .thaw td{padding:9px 6px;border-bottom:1px solid var(--line2);vertical-align:top}
 .thaw td:first-child{font-weight:700;white-space:nowrap;width:110px}
@@ -271,7 +279,7 @@ table.t td .dot{display:inline-block;width:10px;height:10px;border-radius:3px;ma
   .hero .wrap{grid-template-columns:1fr}
   .hero-side{align-items:flex-start}
   .week{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .panels,.cook,.two,.why3,.rules{grid-template-columns:1fr}
+  .panels,.cook,.two,.why3,.rules,.rpr{grid-template-columns:1fr}
   .mb{grid-template-columns:1fr}
   .growth{grid-template-columns:1fr 1fr;row-gap:20px}
   .growth::before{display:none}
@@ -442,8 +450,48 @@ table.t td .dot{display:inline-block;width:10px;height:10px;border-radius:3px;ma
             <li>Stampi da muffin in silicone e un vassoio per congelare polpettine e gnudi separati</li>
             <li>Sacchetti gelo e un pennarello: su ogni porzione <b>nome del piatto e data</b></li>
             <li>Passaverdure o minipimer per regolare la consistenza</li>
+            <li><b>Cestello per il vapore</b> in acciaio, quello che si apre a fiore e si appoggia dentro qualsiasi pentola (8-12 €): non serve una vaporiera elettrica</li>
+            <li>Una bilancia da cucina, per dividere sughi e creme in parti uguali</li>
           </ul>
         </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h3>Come dividere in porzioni</h3>
+      <p class="sub">Il metodo vale per tutte le settimane. Sotto, ricetta per ricetta, le quantità totali e quante porzioni fare.</p>
+      <div class="two">
+        <ol class="lst">
+          <li><b>Prima di cominciare</b> pesa la pentola vuota che userai per sughi e creme e annota il peso. Prepara sul tavolo tutti i contenitori, con l'etichetta già scritta (piatto + data).</li>
+          <li><b>Sughi, creme, ragù, spezzatini</b>: a fine cottura pesa la pentola piena, togli il peso della pentola vuota e dividi per il numero di porzioni. Metti un contenitore sulla bilancia, fai la tara e riempilo fino a quel peso. Senza bilancia: un mestolo per contenitore, a giro, finché la pentola è vuota.</li>
+          <li><b>Spezzatini</b>: distribuisci prima la carne, poi le verdure, poi il sugo, così ogni porzione ha la sua parte di proteine.</li>
+        </ol>
+        <ol class="lst" start="4">
+          <li><b>Polpettine, muffin, pancake, gnudi</b>: contali e dividili per porzione (il numero è nella scheda sotto). Congelali prima distesi e separati su un vassoio con carta forno per 1-2 ore, poi passali nei sacchetti: così si staccano uno alla volta.</li>
+          <li><b>Raffreddare</b>: contenitori aperti e non impilati, al massimo un'ora fuori dal frigo. Poi coperchio e freezer.</li>
+          <li><b>Doppia dose</b>: fai il doppio dei contenitori e scrivi sull'etichetta della scorta "mese prossimo". Si attiva dalla lista della spesa e le quantità qui sotto raddoppiano.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h3>Ricetta per ricetta</h3>
+      <p class="sub" id="rprSub"></p>
+      <div class="rpr" id="rpr"></div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h3>Lessare e cuocere al vapore, anche senza attrezzi</h3>
+      <p class="sub">"Lessare" vuol dire cuocere in acqua bollente sul fuoco, non in forno. Se il fornello è occupato, ci sono alternative.</p>
+      <div class="two">
+        <ul class="lst">
+          <li><b>Patate</b> (polpettine e purè): intere con la buccia in acqua fredda, 25-30 minuti dal bollore, pronte quando la forchetta entra senza sforzo. <b>Al forno</b>: intere con la buccia a 200 °C per 50-60 minuti; per purè e polpettine vanno benissimo, anzi vengono più asciutte. <b>Al microonde</b>: lavate e bucherellate, in un contenitore coperto con due cucchiai d'acqua, 7-9 minuti a 800 W per due patate medie, girandole a metà.</li>
+          <li><b>Verdure</b> (broccoli, cavolfiore, carote): nel cestello sopra 2-3 cm d'acqua che bolle, con il coperchio, 10-12 minuti. Si possono lessare direttamente in acqua: tengono meno vitamine ma va bene.</li>
+        </ul>
+        <ul class="lst">
+          <li><b>Pesce</b>: nel cestello sopra le patate o le verdure che cuociono, 8-10 minuti, anche da surgelato. È cotto quando è bianco opaco al centro e si sfalda.</li>
+          <li><b>Microonde per il complemento della sera</b>: verdure surgelate o fresche a pezzetti in un contenitore con coperchio forato e 2-3 cucchiai d'acqua, 4-6 minuti a 800 W, mescolando a metà. Anche un filetto di pesce: coperto, con un cucchiaio d'acqua, 3-4 minuti. Per le quantità della sessione meglio pentola e cestello: il microonde cuoce in modo irregolare le dosi grandi.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -565,7 +613,7 @@ table.t td .dot{display:inline-block;width:10px;height:10px;border-radius:3px;ma
         <ul class="lst">
           <li><b>Scongelare in frigo</b> la sera prima, oppure bagnomaria o microonde. Mai a temperatura ambiente.</li>
           <li><b>Riscaldare</b> finché è fumante anche al centro, mescolare, poi far intiepidire e controllare.</li>
-          <li><b>Mai ricongelare</b>. Gli avanzi del piatto si buttano.</li>
+          <li><b>Ricongelare</b>: un ingrediente comprato surgelato (pesce, spinaci, piselli) si può cuocere e poi congelare come piatto cotto, una volta sola. Un piatto già cotto e scongelato invece non si ricongela, e gli avanzi del piatto si buttano.</li>
         </ul>
       </div>
     </div>
@@ -861,6 +909,26 @@ const RECIPES = [
     tags: ['Calcio', 'Piatto unico', 'Vitamina C'] }
 ];
 
+// come porzionare ogni ricetta
+const PORTION = {
+  L1: 'Circa 130-150 g a porzione. Mescola bene e dividi a peso o a mestolate.',
+  P1: '4 polpettine a porzione. Congelale separate sul vassoio, poi nel sacchetto.',
+  C1: '5-6 polpettine a porzione, ognuna con il suo sugo, in un contenitore.',
+  J1: '2 muffin a porzione (stampi riempiti a metà). Raffreddali su una griglia, poi nel sacchetto.',
+  L2: 'Circa 150 g a porzione. Lasciala densa: si allunga al momento.',
+  P2: 'Circa 120 g a porzione, controllando che il pesce sia distribuito in modo uguale.',
+  C2: 'Circa 120 g a porzione.',
+  J2: 'Circa 8 gnudi a porzione. Crudi sul vassoio infarinato, distanziati; quando sono duri, sacchetti da 8.',
+  L3: '3 medaglioni a porzione. Congelali separati sul vassoio, poi nel sacchetto.',
+  P3: 'Circa 120 g a porzione.',
+  C3: 'Circa 150 g a porzione: prima il pollo sfilacciato, poi verdure e sugo.',
+  J3: '4-5 pancake a porzione, separati da quadrati di carta forno.',
+  L4: 'Circa 120 g a porzione di crema densa.',
+  P4: 'Nello stesso contenitore circa 80 g di purè e accanto 80 g di pesce con il suo sugo.',
+  C4: 'Circa 120 g a porzione: prima la carne tritata, poi sugo e piselli.',
+  J4: 'Un contenitore da forno per porzione, riempito e cotto direttamente lì: niente da dividere dopo.'
+};
+
 // complementi freschi (per 1 porzione)
 const FRESH = {
   pasta:     { name: 'Pastina o pasta piccola', min: 8,  ing: [['Pasta piccola (ditalini, farfalline, risoni)', 25]], kind: 'cereale' },
@@ -912,36 +980,44 @@ const MENU = {
 };
 
 // piano della sessione di cucina per settimana
+// piano della sessione di cucina per settimana
 const SESSIONS = {
-  1: { total: 'circa 1 ora e 30', before: 'Nessun ammollo: le lenticchie rosse non ne hanno bisogno.',
-       steps: [['0:00', 'Forno a 180 °C. Patate per le polpettine di merluzzo a lessare. Trito di carota, sedano e cipolla per il ragù di lenticchie.'],
-               ['0:10', 'Ragù di lenticchie sul fuoco (20-25 minuti).'],
-               ['0:15', 'Merluzzo al vapore sopra le patate. Intanto impasta le polpettine di tacchino e mettile a cuocere nella passata (15 minuti).'],
-               ['0:35', 'Impasta le polpettine di merluzzo e infornale (15 minuti). In padella porri e carote per i muffin.'],
-               ['0:50', 'Muffin di frittata in forno (15-18 minuti).'],
-               ['1:10', 'Frulla o schiaccia secondo l\'età. Porziona tutto in contenitori bassi e lascia raffreddare.'],
-               ['1:30', 'Etichette (piatto + data) e in freezer. Solo la porzione di lunedì resta in frigo.']] },
-  2: { total: 'circa 2 ore (1 ora e 15 con ceci in vetro)', before: 'La sera prima: ceci in ammollo, oppure comprate ceci in vetro senza sale.',
-       steps: [['0:00', 'Ceci sul fuoco con il rosmarino. Ragù di manzo: trito di verdure, carne sgranata, poi passata e fuoco basso per un\'ora.'],
-               ['0:20', 'Zucca e porro stufati per la vellutata. In un\'altra padella gli spinaci per gli gnudi.'],
-               ['0:35', 'Strizza gli spinaci e prepara l\'impasto degli gnudi. Forma gli gnocchetti e mettili in freezer sul vassoio infarinato.'],
-               ['1:00', 'Sugo di orata e zucchine (20 minuti).'],
-               ['1:30', 'Ceci pronti: frullali con zucca e porro e passali al passaverdure.'],
-               ['1:45', 'Porziona, raffredda, etichetta, freezer. Gli gnudi passano dal vassoio al sacchetto.']] },
-  3: { total: 'circa 1 ora e 45', before: 'La sera prima: cannellini in ammollo, oppure cannellini in vetro senza sale.',
-       steps: [['0:00', 'Cannellini sul fuoco (1 ora) e patate a lessare. Spezzatino di pollo sul fuoco (40 minuti).'],
-               ['0:15', 'Broccoli e porro al vapore, con il salmone sopra negli ultimi 8 minuti.'],
-               ['0:35', 'Frulla la crema di broccoli e unisci il salmone.'],
-               ['0:45', 'Pancake salati in padella, a gruppi (20 minuti).'],
-               ['1:05', 'Cannellini pronti: impasta le polpettine con le patate e inforna a 180 °C (18 minuti).'],
-               ['1:30', 'Sfilaccia il pollo. Porziona tutto, raffredda, etichetta, freezer.']] },
-  4: { total: 'circa 2 ore', before: 'La sera prima: borlotti in ammollo.',
-       steps: [['0:00', 'Borlotti con trito e passata sul fuoco (1 ora e 30). Spezzatino di vitello sul fuoco (1 ora e 15).'],
-               ['0:15', 'Patate per il purè e cavolfiore a lessare. Forno a 180 °C.'],
-               ['0:35', 'Pasta per il pasticcio, al dente. Mescola con cavolfiore e ricotta, nei pirottini e in forno (15 minuti).'],
-               ['0:55', 'Nasello in umido (15 minuti) e purè.'],
-               ['1:15', 'Piselli nello spezzatino.'],
-               ['1:35', 'Passa i borlotti, trita il vitello. Porziona tutto, raffredda, etichetta, freezer.']] }
+  1: { total: 'circa 1 ora e 30', before: 'Nessun ammollo: le lenticchie rosse non ne hanno bisogno. Pesa la casseruola del ragù vuota e annota il peso. Tira fuori 5 contenitori e 4 sacchetti gelo (il doppio con la doppia dose), stampi da muffin, una teglia con carta forno e un vassoio.',
+       steps: [['0:00', 'Accendi il forno a 180 °C. Metti le patate intere con la buccia in una pentola di acqua fredda e accendi il fuoco: cuociono 25-30 minuti dal bollore. Intanto trita finissimi carota, sedano e cipolla per il ragù.'],
+               ['0:10', 'Ragù di lenticchie: nella casseruola stufa il trito 5 minuti con un filo d\'olio e due cucchiai d\'acqua. Aggiungi le lenticchie sciacquate, la passata e acqua pari al doppio del loro volume. Fuoco basso, coperchio socchiuso, 20-25 minuti, mescolando ogni tanto.'],
+               ['0:15', 'Appoggia il cestello sopra le patate e cuoci il merluzzo al vapore, 8-10 minuti (anche da surgelato). Intanto grattugia la zucchina e strizzala in un canovaccio, impasta con tacchino, pangrattato e grana e forma polpettine piccole e schiacciate: 5-6 a porzione.'],
+               ['0:25', 'In una padella porta a bollore la passata allungata con mezzo bicchiere d\'acqua e un filo d\'olio, adagia le polpettine di tacchino e cuoci coperto 15 minuti, girandole a metà. Togli il merluzzo dal cestello e sbriciolalo su un piatto controllando le spine due volte.'],
+               ['0:35', 'Scola e pela le patate, schiacciale con il merluzzo, grana, prezzemolo e un po\' di scorza di limone. Forma polpettine schiacciate da 3 cm (4 a porzione), passale nel pangrattato, in teglia con un filo d\'olio e in forno 15 minuti. Spegni le polpettine di tacchino.'],
+               ['0:40', 'Muffin: stufa porro a rondelle e carota grattugiata 8 minuti con olio e poca acqua. Sbatti le uova con grana e farina e unisci le verdure intiepidite. Riempi gli stampi a metà: 2 muffin a porzione.'],
+               ['0:50', 'Sforna le polpettine di merluzzo e inforna i muffin, 15-18 minuti: sono pronti quando lo stecchino al centro esce asciutto. Spegni il ragù e frullalo o schiaccialo secondo l\'età.'],
+               ['1:10', 'Porziona (vedi "Come dividere in porzioni"): ragù a peso nei contenitori, polpettine di tacchino con il loro sugo nei contenitori, polpettine di merluzzo e muffin distesi sul vassoio.'],
+               ['1:30', 'Dopo massimo un\'ora fuori dal frigo: coperchi, etichette e freezer. Il vassoio va in freezer così com\'è; tra 1-2 ore sposta polpettine e muffin nei sacchetti. Il ragù di lunedì resta in frigo.']] },
+  2: { total: 'circa 2 ore (1 ora e 15 con ceci in vetro)', before: 'La sera prima: ceci in ammollo, oppure comprate ceci in vetro senza sale. Pesa vuote le pentole di vellutata, ragù e sugo di orata. Tira fuori 7 contenitori (14 con la doppia dose), un vassoio infarinato e 2 sacchetti gelo per gli gnudi.',
+       steps: [['0:00', 'Ceci scolati in una pentola d\'acqua fredda senza sale con un rametto di rosmarino: 1 ora e mezza dal bollore (25 minuti in pentola a pressione; se sono in vetro salta questo passaggio).'],
+               ['0:05', 'Ragù di manzo: trita finissimi carota, sedano e cipolla e stufali 5 minuti con olio e due cucchiai d\'acqua. Aggiungi la carne e sgranala con il cucchiaio di legno senza farla diventare croccante. Unisci passata e un bicchiere d\'acqua, coperchio, fuoco basso per un\'ora.'],
+               ['0:20', 'In una terza pentola stufa porro e zucca a cubetti 15 minuti con olio e poca acqua. In una padella cuoci gli spinaci surgelati con due cucchiai d\'acqua, 6-8 minuti.'],
+               ['0:35', 'Gnudi: strizza molto bene gli spinaci in un canovaccio e tritali. Mescola con ricotta sgocciolata, grana e farina. Con due cucchiaini forma gnocchetti, rotolali nella farina e mettili distanziati sul vassoio infarinato: circa 8 a porzione. Vassoio subito in freezer.'],
+               ['1:00', 'Sugo di orata: stufa cipolla e zucchina a cubetti piccolissimi 8 minuti, aggiungi la passata e cuoci 10 minuti, poi il filetto a pezzetti senza pelle per 5-6 minuti. Sbriciola controllando le spine.'],
+               ['1:15', 'Controlla il ragù: se si asciuga troppo aggiungi un goccio d\'acqua. Spegnilo quando è morbido e ben amalgamato e dagli qualche secondo di minipimer se Enea è sui 10 mesi.'],
+               ['1:30', 'Ceci pronti: uniscili a zucca e porro con un po\' della loro acqua, frulla e passa al passaverdure per togliere le bucce. Deve restare densa.'],
+               ['1:45', 'Porziona a peso vellutata, ragù e sugo di orata. Dopo massimo un\'ora coperchi, etichette e freezer; la vellutata di lunedì resta in frigo. Gli gnudi ormai duri passano dal vassoio ai sacchetti, 8 per sacchetto.']] },
+  3: { total: 'circa 1 ora e 45', before: 'La sera prima: cannellini in ammollo, oppure cannellini in vetro senza sale. Pesa vuote le pentole della crema di broccoli e dello spezzatino. Tira fuori 4 contenitori e 5 sacchetti gelo (il doppio con la doppia dose), una teglia con carta forno, un vassoio e carta forno a quadrati per i pancake.',
+       steps: [['0:00', 'Cannellini scolati in acqua fredda senza sale: 1 ora dal bollore. In un\'altra pentola le patate intere con la buccia in acqua fredda (25-30 minuti dal bollore).'],
+               ['0:05', 'Spezzatino: togli pelle e grasso al pollo e taglialo a cubetti, fallo insaporire 3 minuti con cipolla e olio, poi carote e patate a cubetti, rosmarino e acqua a filo. Coperchio, fuoco basso, 40 minuti.'],
+               ['0:15', 'Appoggia il cestello sopra le patate: cimette di broccolo e porro al vapore 10-12 minuti, con il salmone senza pelle sopra negli ultimi 8 minuti.'],
+               ['0:30', 'Togli il salmone e controlla le spine. Frulla broccoli e porro con un po\' di acqua di cottura e l\'olio fino a una crema densa, poi unisci il salmone sbriciolato (per i 10 mesi frulla tutto insieme).'],
+               ['0:45', 'Pancake: grattugia la carota finissima, sbatti l\'uovo con farina, grana, carota e un cucchiaio d\'acqua. In padella antiaderente appena unta versa cucchiaiate piccole, 2-3 minuti per lato a fuoco basso, a gruppi: 4-5 pancake a porzione. Mettili a raffreddare sul vassoio.'],
+               ['1:05', 'Accendi il forno a 180 °C. Cannellini pronti: scolali, schiacciali con le patate pelate, grana e prezzemolo. Forma medaglioni schiacciati da 3-4 cm (3 a porzione), pangrattato, in teglia con un filo d\'olio e in forno 18 minuti, girandoli a metà. Spegni lo spezzatino quando il pollo si sfilaccia.'],
+               ['1:30', 'Sfilaccia il pollo. Porziona a peso crema di broccoli e spezzatino; medaglioni sul vassoio; pancake separati dalla carta forno. Dopo massimo un\'ora coperchi, etichette e freezer. I medaglioni di lunedì restano in frigo.']] },
+  4: { total: 'circa 2 ore', before: 'La sera prima: borlotti in ammollo. Pesa vuote le pentole dei borlotti e dello spezzatino. Tira fuori 7 contenitori normali e 2 da forno (il doppio con la doppia dose) per il pasticcio.',
+       steps: [['0:00', 'Borlotti: stufa il trito di carota, sedano e cipolla 5 minuti con olio e poca acqua, aggiungi borlotti scolati, passata, rosmarino e acqua a coprire abbondantemente. Coperchio, fuoco basso, 1 ora e 30.'],
+               ['0:05', 'Spezzatino di vitello: cubetti piccoli insaporiti con cipolla e olio, poi carote a rondelle, passata e acqua a coprire. Coperchio, fuoco basso, 1 ora e 15.'],
+               ['0:15', 'Accendi il forno a 180 °C. Patate intere con la buccia in acqua fredda (25-30 minuti dal bollore) con il cestello sopra per il cavolfiore a cimette (12 minuti al vapore).'],
+               ['0:30', 'Pasticcio: cuoci la pasta 3 minuti meno del tempo indicato e scolala. Schiaccia il cavolfiore e mescolalo con pasta, ricotta, grana e olio. Riempi i contenitori da forno, uno a porzione, e inforna 15 minuti.'],
+               ['0:50', 'Nasello: stufa la cipolla, aggiungi la passata e cuoci 10 minuti, poi il nasello a pezzi per 6 minuti. Sbriciolalo controllando le spine.'],
+               ['1:00', 'Purè: pela le patate e schiacciale con un po\' della loro acqua e un filo d\'olio (o un goccio del latte di Enea). Sforna il pasticcio e lascialo intiepidire nei suoi contenitori.'],
+               ['1:15', 'Piselli nello spezzatino, ancora 15 minuti.'],
+               ['1:35', 'Passa i borlotti al passaverdure tenendo la crema densa; trita o sfilaccia il vitello. Porziona a peso crema e spezzatino; nasello e purè affiancati nello stesso contenitore. Dopo massimo un\'ora coperchi, etichette e freezer. La crema di borlotti di lunedì resta in frigo.']] }
 };
 
 // ====== APP ======
@@ -1147,7 +1223,7 @@ function openRecipe(id) {
         <table class="ing"><tr><th></th><th>1 porzione</th><th>${n} porzioni</th></tr>${ing}</table>
         <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">Niente sale. Olio a crudo extra al momento di servire.</p>
         <div class="box"><h5 style="margin-bottom:6px">Nel menu</h5><div class="inmenu">${uses.map(([m, s]) => `<span><b>${s.d} ${s.m.toLowerCase()}</b>+ ${m[1].map(f => FRESH[f].name.toLowerCase()).join(', ') || 'niente'}</span>`).join('')}</div></div>
-        <div class="box"><h5 style="margin-bottom:6px">Conservazione</h5><ul><li>Freezer: ${r.freezer}, in monoporzione con data.</li><li>${thaw}</li><li>Scaldare finché è fumante al centro, poi far intiepidire. Mai ricongelare.</li></ul></div>
+        <div class="box"><h5 style="margin-bottom:6px">Conservazione</h5><ul><li>Freezer: ${r.freezer}, in monoporzione con data.</li><li>${thaw}</li><li>Scaldare finché è fumante al centro, poi far intiepidire. Una volta scongelato non si ricongela.</li></ul></div>
       </div>
       <div>
         <h5>Procedimento</h5>
@@ -1221,7 +1297,7 @@ function updateProg() {
   $('#prog').style.width = (all ? done / all * 100 : 0) + '%';
   $('#progTxt').textContent = done + ' di ' + all;
 }
-$('#dbl').onclick = () => { state.double = !state.double; renderShop(); };
+$('#dbl').onclick = () => { state.double = !state.double; renderShop(); renderCook(); };
 $('#copyBtn').onclick = () => {
   const w = state.shopWeek, by = shoppingFor(w);
   let txt = `Spesa Enea · Settimana ${w}${state.double ? ' (doppia dose)' : ''}\n`;
@@ -1247,6 +1323,14 @@ function renderCook() {
   const rs = RECIPES.filter(r => r.week === w);
   $('#four').innerHTML = rs.map(r => { const n = MENU[w].filter(m => m[0] === r.id).length; return `<div data-r="${r.id}" style="${catVars(r.cat)}">${r.name}<small>${n} porzioni${state.double ? ' + ' + n + ' di scorta' : ''} &middot; ${r.time}</small></div>`; }).join('');
   document.querySelectorAll('#four div').forEach(el => el.onclick = () => openRecipe(el.dataset.r));
+  const k = state.double ? 2 : 1;
+  $('#rprSub').textContent = 'Quantità totali da preparare (' + (state.age === '12' ? '12+ mesi' : '10-11 mesi') + (state.double ? ', doppia dose' : '') + '). Tocca il nome per il procedimento completo.';
+  $('#rpr').innerHTML = rs.map(r => {
+    const n = MENU[w].filter(m => m[0] === r.id).length * k;
+    const rows = r.ing.map(([name, q]) => `<tr><td>${name}</td><td class="q">${unitOf(name) === 'qb' ? 'q.b.' : fmtQ(name, scaled(r, name, q) * n, unitOf(name) === 'pz')}</td></tr>`).join('');
+    return `<div class="rc" style="${catVars(r.cat)}"><h4 data-r="${r.id}">${r.name}</h4><div class="n">${n} porzioni${state.double ? ' (metà per il mese prossimo)' : ''} &middot; ${r.time}</div><table>${rows}</table><p><b>Come porzionare:</b> ${PORTION[r.id]}</p></div>`;
+  }).join('');
+  document.querySelectorAll('#rpr h4').forEach(el => el.onclick = () => openRecipe(el.dataset.r));
   const slots = slotsOf(w);
   const rows = [['Domenica (sessione)', slots.filter(s => s.i === 0), 'tieni in frigo']];
   ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'].forEach((d, i) => {
