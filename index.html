@@ -212,11 +212,54 @@ ol.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;
 /* ---------- CUCINA ---------- */
 .cook{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
 .tl{list-style:none;margin:0;padding:0;position:relative}
-.tl::before{content:'';position:absolute;left:43px;top:10px;bottom:10px;width:2px;background:var(--line)}
-.tl li{display:grid;grid-template-columns:84px 1fr;gap:6px;padding:9px 0;position:relative;font-size:14.5px}
+.tl::before{content:'';position:absolute;left:31px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:66px 1fr;gap:6px;padding:5px 0;position:relative;font-size:14.5px}
+.tl li > div{padding:9px 12px;border-radius:14px;transition:background .15s}
+.tl li:hover > div,.tl li.on > div{background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;align-items:center}
+.ap{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 9px 3px 6px;border-radius:99px;background:color-mix(in srgb,var(--a) 13%,#fff);color:var(--a);letter-spacing:.01em}
+.ap svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rd{width:22px;height:22px;border-radius:50%;background:var(--s);color:var(--c);display:inline-grid;place-items:center}
+.rd svg{width:13px;height:13px}
+.rd.all{width:auto;padding:0 8px;font-size:11px;font-weight:700;background:#EFE9DF;color:#5B4F3F;border-radius:99px}
+.equip{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:18px}
+.eq{background:var(--paper);border-radius:16px;box-shadow:var(--shadow);padding:12px 14px;display:grid;grid-template-columns:42px 1fr;column-gap:12px;align-items:center}
+.eq i{grid-row:span 2}
+.eq i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 14%,#fff);color:var(--a)}
+.eq i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.eq b{font-size:14.5px;line-height:1.2}
+.eq span{font-size:12.5px;color:var(--muted);line-height:1.35}
+.eq.off{background:transparent;box-shadow:none;border:1.5px dashed var(--line)}
+.eq.off i{background:var(--line2);color:#B3A898}
+.eq.off b{color:#9A8F80}
+.gantt{overflow-x:auto;margin:0 -6px;padding:0 6px}
+.g-in{min-width:980px;position:relative}
+.g-row{display:grid;grid-template-columns:168px 1fr;align-items:center;border-top:1px solid var(--line2)}
+.g-row.axis{border-top:0;height:24px}
+.g-lab{display:flex;gap:10px;align-items:center;font-weight:600;font-size:13.5px;line-height:1.15;padding-right:10px}
+.g-lab i{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 14%,#fff);color:var(--a)}
+.g-lab i svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g-lab small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.g-tr{position:relative;height:50px}
+.g-b{position:absolute;top:8px;bottom:8px;border-radius:9px;background:var(--s);box-shadow:inset 4px 0 0 var(--c);color:var(--k);font-size:12px;font-weight:600;padding:0 8px 0 11px;display:flex;align-items:center;gap:5px;overflow:hidden;z-index:2;cursor:default}
+.g-b span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-b svg{width:13px;height:13px;flex:none}
+.g-b.sm{padding:0;justify-content:center;box-shadow:inset 3px 0 0 var(--c)}
+.g-b.sm span{display:none}
+.g-b.pre{background:repeating-linear-gradient(-45deg,#FCE9DF 0 6px,#FFF7F2 6px 12px);box-shadow:inset 4px 0 0 var(--accent);color:#A24E28}
+.g-b.neu{background:#EFE9DF;box-shadow:inset 4px 0 0 #8C7B5E;color:#5B4F3F}
+.g-tick{position:absolute;top:24px;bottom:0;width:1px;background:var(--line2);z-index:1}
+.g-tl{position:absolute;top:2px;font-size:11.5px;font-weight:600;color:var(--muted);transform:translateX(-50%)}
+.g-band{position:absolute;top:24px;bottom:0;background:rgba(224,120,76,.10);border-left:2px solid var(--accent);z-index:1;display:none;border-radius:0 6px 6px 0}
+.g-band.on{display:block}
+.g-off{font-size:12.5px;color:#9A8F80;font-style:italic;padding-left:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend b{width:12px;height:12px;border-radius:4px;display:inline-block}
 .tl li .t{font-family:var(--serif);font-weight:600;font-size:16px;background:var(--paper);z-index:1;display:flex;align-items:flex-start;gap:8px}
-.tl li .t::after{content:'';width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--accent-soft);margin-top:4px;position:absolute;left:35px}
-.tl li .t span{width:30px}
+.tl li .t{background:transparent;padding-top:9px}
+.tl li .t span{width:62px;text-align:center;background:var(--accent-soft);color:#A24E28;border:2px solid var(--paper);border-radius:99px;padding:2px 0;font-size:14.5px;transition:.15s}
+.tl li.on .t span,.tl li:hover .t span{background:var(--accent);color:#fff}
 .four{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .four div{background:var(--s);color:var(--k);border-radius:14px;padding:12px 13px;font-size:13.5px;font-weight:600;cursor:pointer;line-height:1.3}
 .four div small{display:block;font-weight:500;margin-top:4px;opacity:.85}
@@ -424,6 +467,13 @@ table.t td .dot{display:inline-block;width:10px;height:10px;border-radius:3px;ma
         <p>Una sola sessione nel weekend (la domenica è l'ideale) prepara le basi da lunedì a domenica successiva. I tempi sono indicativi, con due fuochi e il forno in parallelo.</p>
       </div>
       <div class="pills" id="cookPills"></div>
+    </div>
+    <div class="equip" id="equip"></div>
+    <div class="panel" style="margin-bottom:18px">
+      <h3>La cucina minuto per minuto</h3>
+      <p class="sub">Cosa c'è su ogni fuoco, nel forno e sul piano di lavoro. Passa sopra o tocca un passo della scaletta per vederlo evidenziato qui.</p>
+      <div class="gantt"><div class="g-in" id="gantt"></div></div>
+      <div class="legend" id="glegend"></div>
     </div>
     <div class="cook">
       <div class="panel">
@@ -983,13 +1033,13 @@ const MENU = {
 // piano della sessione di cucina per settimana
 const SESSIONS = {
   1: { total: 'circa 1 ora e 30', before: 'Nessun ammollo: le lenticchie rosse non ne hanno bisogno. Pesa la casseruola del ragù vuota e annota il peso. Tira fuori 5 contenitori e 4 sacchetti gelo (il doppio con la doppia dose), stampi da muffin, una teglia con carta forno e un vassoio.',
-       steps: [['0:00', 'Accendi il forno a 180 °C. Metti le patate intere con la buccia in una pentola di acqua fredda e accendi il fuoco: cuociono 25-30 minuti dal bollore. Intanto trita finissimi carota, sedano e cipolla per il ragù.'],
+       steps: [['0:00', 'Metti le patate intere con la buccia in una pentola di acqua fredda e accendi il fuoco: cuociono 25-30 minuti dal bollore. Intanto trita finissimi carota, sedano e cipolla per il ragù.'],
                ['0:10', 'Ragù di lenticchie: nella casseruola stufa il trito 5 minuti con un filo d\'olio e due cucchiai d\'acqua. Aggiungi le lenticchie sciacquate, la passata e acqua pari al doppio del loro volume. Fuoco basso, coperchio socchiuso, 20-25 minuti, mescolando ogni tanto.'],
                ['0:15', 'Appoggia il cestello sopra le patate e cuoci il merluzzo al vapore, 8-10 minuti (anche da surgelato). Intanto grattugia la zucchina e strizzala in un canovaccio, impasta con tacchino, pangrattato e grana e forma polpettine piccole e schiacciate: 5-6 a porzione.'],
-               ['0:25', 'In una padella porta a bollore la passata allungata con mezzo bicchiere d\'acqua e un filo d\'olio, adagia le polpettine di tacchino e cuoci coperto 15 minuti, girandole a metà. Togli il merluzzo dal cestello e sbriciolalo su un piatto controllando le spine due volte.'],
+               ['0:25', 'Accendi il forno a 180 °C. In una padella porta a bollore la passata allungata con mezzo bicchiere d\'acqua e un filo d\'olio, adagia le polpettine di tacchino e cuoci coperto 15 minuti, girandole a metà. Togli il merluzzo dal cestello e sbriciolalo su un piatto controllando le spine due volte.'],
                ['0:35', 'Scola e pela le patate, schiacciale con il merluzzo, grana, prezzemolo e un po\' di scorza di limone. Forma polpettine schiacciate da 3 cm (4 a porzione), passale nel pangrattato, in teglia con un filo d\'olio e in forno 15 minuti. Spegni le polpettine di tacchino.'],
                ['0:40', 'Muffin: stufa porro a rondelle e carota grattugiata 8 minuti con olio e poca acqua. Sbatti le uova con grana e farina e unisci le verdure intiepidite. Riempi gli stampi a metà: 2 muffin a porzione.'],
-               ['0:50', 'Sforna le polpettine di merluzzo e inforna i muffin, 15-18 minuti: sono pronti quando lo stecchino al centro esce asciutto. Spegni il ragù e frullalo o schiaccialo secondo l\'età.'],
+               ['0:50', 'Sforna le polpettine di merluzzo e inforna i muffin, 15-18 minuti: sono pronti quando lo stecchino al centro esce asciutto. Il ragù, spento da qualche minuto, va frullato o schiacciato secondo l\'età.'],
                ['1:10', 'Porziona (vedi "Come dividere in porzioni"): ragù a peso nei contenitori, polpettine di tacchino con il loro sugo nei contenitori, polpettine di merluzzo e muffin distesi sul vassoio.'],
                ['1:30', 'Dopo massimo un\'ora fuori dal frigo: coperchi, etichette e freezer. Il vassoio va in freezer così com\'è; tra 1-2 ore sposta polpettine e muffin nei sacchetti. Il ragù di lunedì resta in frigo.']] },
   2: { total: 'circa 2 ore (1 ora e 15 con ceci in vetro)', before: 'La sera prima: ceci in ammollo, oppure comprate ceci in vetro senza sale. Pesa vuote le pentole di vellutata, ragù e sugo di orata. Tira fuori 7 contenitori (14 con la doppia dose), un vassoio infarinato e 2 sacchetti gelo per gli gnudi.',
@@ -1018,6 +1068,95 @@ const SESSIONS = {
                ['1:00', 'Purè: pela le patate e schiacciale con un po\' della loro acqua e un filo d\'olio (o un goccio del latte di Enea). Sforna il pasticcio e lascialo intiepidire nei suoi contenitori.'],
                ['1:15', 'Piselli nello spezzatino, ancora 15 minuti.'],
                ['1:35', 'Passa i borlotti al passaverdure tenendo la crema densa; trita o sfilaccia il vitello. Porziona a peso crema e spezzatino; nasello e purè affiancati nello stesso contenitore. Dopo massimo un\'ora coperchi, etichette e freezer. La crema di borlotti di lunedì resta in frigo.']] }
+};
+
+// elettrodomestici e attrezzi della sessione
+const APPL = {
+  gas:          { name: 'Gas',            color: '#D9622B' },
+  forno:        { name: 'Forno',          color: '#A8462A' },
+  vapore:       { name: 'Cestello vapore', color: '#2F8FA8' },
+  padella:      { name: 'Padella',        color: '#6D6259' },
+  piano:        { name: 'Piano di lavoro', color: '#8C7445' },
+  minipimer:    { name: 'Minipimer',      color: '#6E62B0' },
+  passaverdure: { name: 'Passaverdure',   color: '#6E62B0' },
+  bilancia:     { name: 'Bilancia',       color: '#4F7F5E' },
+  stampi:       { name: 'Stampi muffin',  color: '#C2852A' },
+  freezer:      { name: 'Freezer',        color: '#3A86C4' },
+  frigo:        { name: 'Frigo',          color: '#4FA3BF' }
+};
+const APSVG = {
+  gas: '<path d="M12 3c1 3 4.5 4.5 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2 1-3.2 2.2-4.2 0 1.6.9 2.7 2.3 2.7 0-2.2-1-4.2 0-7z"/><path d="M4 21h16M8 21v-2.5M16 21v-2.5"/>',
+  forno: '<rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 8h18"/><rect x="6.5" y="11" width="11" height="7" rx="1.2"/><path d="M6.5 5.5h.01M9.5 5.5h.01M14 5.5h3.5"/>',
+  vapore: '<path d="M4 13h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 13h20M8 10c0-1.6 1.3-1.6 1.3-3.2S8 5.2 8 3.6M12 10c0-1.6 1.3-1.6 1.3-3.2S12 5.2 12 3.6M16 10c0-1.6 1.3-1.6 1.3-3.2S16 5.2 16 3.6"/>',
+  padella: '<ellipse cx="9" cy="12.5" rx="7" ry="3.8"/><path d="M2 12.5v1.3c0 2.1 3.1 3.8 7 3.8s7-1.7 7-3.8v-1.3M15.6 11 22 7.5"/>',
+  piano: '<rect x="2.5" y="13" width="19" height="7.5" rx="2"/><path d="M6 13 14.5 4.5l2.5 2.5-6 6"/>',
+  minipimer: '<rect x="9" y="2" width="6" height="9" rx="2"/><path d="M10.5 11v6.5M13.5 11v6.5M8 17.5h8l-1.2 3.5H9.2z"/>',
+  passaverdure: '<path d="M3 9h18l-2.2 6.5H5.2z"/><path d="M12 9V4.5M9 4.5h6M21 9l2-1.2M3 9 1 7.8M9.5 12h.01M14.5 12h.01M12 13h.01"/>',
+  bilancia: '<path d="M4 20.5h16l-1.6-9.5H5.6z"/><circle cx="12" cy="15.5" r="2.6"/><path d="M8 11V8h8v3"/>',
+  stampi: '<path d="M5 12h14l-2 8.5H7z"/><path d="M5 12c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2M9.5 12l.5 8.5M14.5 12l-.5 8.5"/>',
+  freezer: '<path d="M12 2v20M4 7l16 10M20 7 4 17M9 3.5 12 6l3-2.5M9 20.5 12 18l3 2.5"/>',
+  frigo: '<rect x="5" y="2" width="14" height="20" rx="2.2"/><path d="M5 9h14M8.5 5v2M8.5 12v3.5"/>'
+};
+const apSvg = k => `<svg viewBox="0 0 24 24">${APSVG[k]}</svg>`;
+const apChip = k => `<span class="ap" style="--a:${APPL[k].color}">${apSvg(k)}${APPL[k].name}</span>`;
+
+// cosa si accende in ogni settimana
+const EQUIP = {
+  1: [['gas', '3 fuochi: patate, ragù, padella'], ['forno', '180 °C da 0:25 a 1:10'], ['vapore', 'Sopra le patate, per il merluzzo'], ['padella', 'Polpettine nel sugo, poi porro e carote'], ['stampi', 'In silicone, riempiti a metà'], ['minipimer', 'Per il ragù di lenticchie'], ['bilancia', 'Per dividere il ragù'], ['freezer', 'Vassoio con carta forno e sacchetti']],
+  2: [['gas', '4 fuochi: ceci, ragù, vellutata e orata, spinaci'], ['forno', 'Spento oggi: nessuna cottura in forno'], ['minipimer', 'Vellutata e ragù'], ['passaverdure', 'Per togliere le bucce dei ceci'], ['bilancia', 'Per vellutata, ragù e sugo'], ['freezer', 'Vassoio infarinato per gli gnudi']],
+  3: [['gas', '3 fuochi: cannellini, patate e pancake, spezzatino'], ['forno', '180 °C da 1:05 a 1:35'], ['vapore', 'Sopra le patate: broccoli e salmone'], ['padella', 'Antiaderente, per i pancake'], ['minipimer', 'Per la crema di broccoli'], ['bilancia', 'Per crema e spezzatino'], ['freezer', 'Vassoio e carta forno a quadrati']],
+  4: [['gas', '4 fuochi: borlotti, spezzatino, patate, pasta e nasello'], ['forno', '180 °C da 0:15 a 0:50'], ['vapore', 'Sopra le patate, per il cavolfiore'], ['padella', 'Per il nasello in umido'], ['passaverdure', 'Per la crema di borlotti'], ['minipimer', 'Per tritare il vitello'], ['bilancia', 'Per crema e spezzatino'], ['freezer', 'Contenitori da forno del pasticcio']]
+};
+
+// righe della mappa
+const LANES = [
+  { id: 'f1', name: 'Fuoco 1', ap: 'gas' },
+  { id: 'vap', name: 'Cestello vapore', ap: 'vapore' },
+  { id: 'f2', name: 'Fuoco 2', ap: 'gas' },
+  { id: 'f3', name: 'Fuoco 3', ap: 'gas' },
+  { id: 'f4', name: 'Fuoco 4', ap: 'gas' },
+  { id: 'forno', name: 'Forno', ap: 'forno', sub: '180 °C' },
+  { id: 'piano', name: 'Piano di lavoro', ap: 'piano', sub: 'impasti, frullare' },
+  { id: 'frz', name: 'Freezer', ap: 'freezer' }
+];
+// [riga, inizio, fine (minuti), ricetta o null, etichetta, tipo]
+const GANTT = {
+  1: { vap: 'sopra il fuoco 1', blocks: [
+    ['f1', 0, 35, 'P1', 'Patate a lessare'], ['vap', 15, 25, 'P1', 'Merluzzo'],
+    ['f2', 10, 35, 'L1', 'Ragù di lenticchie'],
+    ['f3', 25, 40, 'C1', 'Polpettine nel sugo'], ['f3', 40, 48, 'J1', 'Porro e carote'],
+    ['forno', 25, 35, null, 'Si scalda', 'pre'], ['forno', 35, 50, 'P1', 'Polpettine merluzzo'], ['forno', 50, 68, 'J1', 'Muffin'],
+    ['piano', 0, 10, 'L1', 'Trito'], ['piano', 15, 25, 'C1', 'Impasto tacchino'], ['piano', 35, 40, 'P1', 'Polpettine'], ['piano', 40, 50, 'J1', 'Uova'], ['piano', 50, 55, 'L1', 'Frulla'], ['piano', 70, 90, null, 'Porziona'],
+    ['frz', 90, 100, null, 'Tutto in freezer']] },
+  2: { vap: '', blocks: [
+    ['f1', 0, 90, 'L2', 'Ceci (1 ora e 30)'],
+    ['f2', 5, 75, 'C2', 'Ragù di manzo'],
+    ['f3', 20, 35, 'L2', 'Zucca e porro'], ['f3', 60, 80, 'P2', 'Sugo di orata'],
+    ['f4', 20, 28, 'J2', 'Spinaci'],
+    ['piano', 0, 5, 'C2', 'Trito'], ['piano', 35, 55, 'J2', 'Gnudi'], ['piano', 75, 80, 'C2', 'Minipimer'], ['piano', 90, 100, 'L2', 'Frulla e passa'], ['piano', 105, 115, null, 'Porziona'],
+    ['frz', 55, 105, 'J2', 'Gnudi sul vassoio'], ['frz', 115, 120, null, 'Tutto in freezer']] },
+  3: { vap: 'sopra il fuoco 2', blocks: [
+    ['f1', 0, 65, 'L3', 'Cannellini'],
+    ['f2', 0, 35, 'L3', 'Patate'], ['vap', 15, 27, 'P3', 'Broccoli, porro, salmone'], ['f2', 45, 65, 'J3', 'Pancake in padella'],
+    ['f3', 5, 50, 'C3', 'Spezzatino di pollo'],
+    ['forno', 65, 75, null, 'Si scalda', 'pre'], ['forno', 75, 93, 'L3', 'Medaglioni'],
+    ['piano', 5, 10, 'C3', 'Pollo'], ['piano', 30, 40, 'P3', 'Frulla la crema'], ['piano', 65, 75, 'L3', 'Medaglioni'], ['piano', 90, 100, null, 'Porziona'],
+    ['frz', 100, 105, null, 'Freezer']] },
+  4: { vap: 'sopra il fuoco 3', blocks: [
+    ['f1', 0, 95, 'L4', 'Borlotti (1 ora e 30)'],
+    ['f2', 5, 75, 'C4', 'Spezzatino di vitello'], ['f2', 75, 90, 'C4', '+ piselli'],
+    ['f3', 15, 50, 'P4', 'Patate per il purè'], ['vap', 15, 27, 'J4', 'Cavolfiore'],
+    ['f4', 30, 40, 'J4', 'Pasta'], ['f4', 50, 66, 'P4', 'Nasello in umido'],
+    ['forno', 15, 35, null, 'Si scalda', 'pre'], ['forno', 35, 50, 'J4', 'Pasticcio'],
+    ['piano', 0, 5, 'L4', 'Trito'], ['piano', 40, 45, 'J4', 'Mescola'], ['piano', 60, 65, 'P4', 'Purè'], ['piano', 95, 115, null, 'Passa, trita, porziona'],
+    ['frz', 115, 120, null, 'Freezer']] }
+};
+// per ogni passo della scaletta: attrezzi | ricette
+const STEPTAGS = {
+  1: ['gas piano | P1 L1', 'gas | L1', 'vapore piano | P1 C1', 'forno padella | C1 P1', 'piano forno | P1 C1', 'padella stampi piano | J1', 'forno minipimer | P1 J1 L1', 'bilancia piano | tutte', 'freezer frigo | tutte'],
+  2: ['gas | L2', 'gas piano | C2', 'gas padella | L2 J2', 'piano freezer | J2', 'gas padella | P2', 'gas minipimer | C2', 'minipimer passaverdure | L2', 'bilancia freezer frigo | tutte'],
+  3: ['gas | L3', 'gas piano | C3', 'vapore | P3', 'minipimer | P3', 'padella piano | J3', 'forno piano | L3 C3', 'bilancia freezer frigo | tutte'],
+  4: ['gas | L4', 'gas | C4', 'gas forno vapore | P4 J4', 'gas forno piano | J4', 'gas padella | P4', 'piano | P4 J4', 'gas | C4', 'passaverdure bilancia freezer frigo | L4 C4 P4']
 };
 
 // ====== APP ======
@@ -1317,10 +1456,46 @@ function renderCook() {
   const w = state.cookWeek, S = SESSIONS[w];
   $('#cookTitle').textContent = 'Sessione di cucina · Settimana ' + w;
   weekPills($('#cookPills'), w, x => { state.cookWeek = x; renderCook(); });
+  const rs = RECIPES.filter(r => r.week === w);
   $('#cookTot').textContent = 'Durata ' + S.total + '. Prepara le basi da lunedì a domenica.';
   $('#cookBefore').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Prima.</b> ${S.before}</div>`;
-  $('#tl').innerHTML = S.steps.map(([t, s]) => `<li><span class="t"><span>${t}</span></span><span>${s}</span></li>`).join('');
-  const rs = RECIPES.filter(r => r.week === w);
+  const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const G = GANTT[w], tot = Math.max(...G.blocks.map(b => b[2]));
+  const tags = STEPTAGS[w];
+  $('#tl').innerHTML = S.steps.map(([t, s], i) => {
+    const [ap, rc] = tags[i].split('|').map(x => x.trim().split(/\s+/).filter(Boolean));
+    const st = toMin(t), en = i + 1 < S.steps.length ? toMin(S.steps[i + 1][0]) : tot;
+    const chips = ap.map(apChip).join('') + rc.map(id => id === 'tutte' ? '<span class="rd all">Tutte le ricette</span>' : `<span class="rd" style="${catVars(R[id].cat)}" title="${R[id].name}">${ICONS[R[id].cat]}</span>`).join('');
+    return `<li data-s="${st}" data-e="${en}"><span class="t"><span>${t}</span></span><div><div class="chips">${chips}</div><span>${s}</span></div></li>`;
+  }).join('');
+  $('#equip').innerHTML = EQUIP[w].map(([k, d]) => `<div class="eq ${d.startsWith('Spento') ? 'off' : ''}" style="--a:${APPL[k].color}"><i>${apSvg(k)}</i><b>${APPL[k].name}</b><span>${d}</span></div>`).join('');
+  const pct = m => (m / tot);
+  const pos = m => `calc(168px + (100% - 168px) * ${pct(m)})`;
+  let html = '';
+  for (let m = 0; m <= tot; m += 15) html += `<div class="g-tick" style="left:${pos(m)}"></div><div class="g-tl" style="left:${pos(m)}">${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}</div>`;
+  html += '<div class="g-band" id="gband"></div><div class="g-row axis"><div></div><div></div></div>';
+  const lanes = LANES.filter(l => l.id === 'forno' || G.blocks.some(b => b[0] === l.id));
+  html += lanes.map(l => {
+    const bs = G.blocks.filter(b => b[0] === l.id);
+    const sub = l.id === 'vap' ? G.vap : (l.sub || '');
+    const bars = bs.length ? bs.map(([, a, b, rid, lab, kind]) => {
+      const cls = (kind === 'pre' ? 'pre' : (rid ? '' : 'neu')) + (b - a < 9 ? ' sm' : '');
+      const st = rid ? catVars(R[rid].cat) : '';
+      const ic = rid ? ICONS[R[rid].cat] : '';
+      const tip = `${lab} · ${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')} - ${Math.floor(b / 60)}:${String(b % 60).padStart(2, '0')}`;
+      return `<div class="g-b ${cls}" style="${st};left:${pct(a) * 100}%;width:calc(${(pct(b) - pct(a)) * 100}% - 3px)" title="${tip}">${ic}<span>${lab}</span></div>`;
+    }).join('') : '<span class="g-off">Spento oggi</span>';
+    return `<div class="g-row"><div class="g-lab" style="--a:${APPL[l.ap].color}"><i>${apSvg(l.ap)}</i><div>${l.name}${sub ? `<small>${sub}</small>` : ''}</div></div><div class="g-tr">${bars}</div></div>`;
+  }).join('');
+  $('#gantt').innerHTML = html;
+  const used = [...new Set(G.blocks.filter(b => b[3]).map(b => R[b[3]].cat))];
+  $('#glegend').innerHTML = used.map(c => `<span><b style="background:${CATS[c].color}"></b>${rs.find(r => r.cat === c).name}</span>`).join('') + '<span><b style="background:repeating-linear-gradient(-45deg,#F2B597 0 3px,#FFF7F2 3px 6px)"></b>Forno che si scalda</span><span><b style="background:#CFC4B2"></b>Tutte le ricette</span>';
+  const band = $('#gband');
+  document.querySelectorAll('#tl li').forEach(li => {
+    li.onmouseenter = () => { const a = +li.dataset.s, b = +li.dataset.e; band.style.left = pos(a); band.style.width = `calc((100% - 168px) * ${pct(b) - pct(a)})`; band.classList.add('on'); li.classList.add('on'); };
+    li.onmouseleave = () => { band.classList.remove('on'); li.classList.remove('on'); };
+    li.onclick = () => { document.querySelectorAll('#tl li.on').forEach(x => x.classList.remove('on')); li.onmouseenter(); };
+  });
   $('#four').innerHTML = rs.map(r => { const n = MENU[w].filter(m => m[0] === r.id).length; return `<div data-r="${r.id}" style="${catVars(r.cat)}">${r.name}<small>${n} porzioni${state.double ? ' + ' + n + ' di scorta' : ''} &middot; ${r.time}</small></div>`; }).join('');
   document.querySelectorAll('#four div').forEach(el => el.onclick = () => openRecipe(el.dataset.r));
   const k = state.double ? 2 : 1;
