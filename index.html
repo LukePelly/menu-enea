@@ -410,6 +410,7 @@ nav.tabs button:hover:not(.on){background:#FFF0E2}
 @media (max-width:560px){.hf:nth-child(n+5){display:none}.hero-dino{width:140px}}
 @media (prefers-reduced-motion:reduce){.hero-dino,.vdino,.walk,.walk2{animation:none}}
 @media print{.hero-dino,.foot-dino,.vdino,.hero-hills{display:none!important}}
+.dz{color:#D9653B;font-weight:800;white-space:nowrap;background:#FFF0E6;border-radius:6px;padding:0 4px}
 </style>
 </head>
 <body>
@@ -1116,42 +1117,65 @@ const MENU = {
 // piano della sessione di cucina per settimana
 const SESSIONS = {
   1: { total: 'circa 1 ora e 30', before: 'Nessun ammollo: le lenticchie rosse non ne hanno bisogno. Pesa la casseruola del ragù vuota e annota il peso. Tira fuori 5 contenitori e 4 sacchetti gelo (il doppio con la doppia dose), stampi da muffin, una teglia con carta forno e un vassoio.',
-       steps: [['0:00', 'Metti le patate intere con la buccia in una pentola di acqua fredda e accendi il fuoco: cuociono 25-30 minuti dal bollore. Intanto trita finissimi carota, sedano e cipolla per il ragù.'],
-               ['0:10', 'Ragù di lenticchie: nella casseruola stufa il trito 5 minuti con un filo d\'olio e due cucchiai d\'acqua. Aggiungi le lenticchie sciacquate, la passata e acqua pari al doppio del loro volume. Fuoco basso, coperchio socchiuso, 20-25 minuti, mescolando ogni tanto.'],
-               ['0:15', 'Appoggia il cestello sopra le patate e cuoci il merluzzo al vapore, 8-10 minuti (anche da surgelato). Intanto grattugia la zucchina e strizzala in un canovaccio, impasta con tacchino, pangrattato e grana e forma polpettine piccole e schiacciate: 5-6 a porzione.'],
-               ['0:25', 'Accendi il forno a 180 °C. In una padella porta a bollore la passata allungata con mezzo bicchiere d\'acqua e un filo d\'olio, adagia le polpettine di tacchino e cuoci coperto 15 minuti, girandole a metà. Togli il merluzzo dal cestello e sbriciolalo su un piatto controllando le spine due volte.'],
-               ['0:35', 'Scola e pela le patate, schiacciale con il merluzzo, grana, prezzemolo e un po\' di scorza di limone. Forma polpettine schiacciate da 3 cm (4 a porzione), passale nel pangrattato, in teglia con un filo d\'olio e in forno 15 minuti. Spegni le polpettine di tacchino.'],
-               ['0:40', 'Muffin: stufa porro a rondelle e carota grattugiata 8 minuti con olio e poca acqua. Sbatti le uova con grana e farina e unisci le verdure intiepidite. Riempi gli stampi a metà: 2 muffin a porzione.'],
+       steps: [['0:00', 'Metti {P1 Patate} intere con la buccia in una pentolina, coprile di acqua fredda e accendi il fuoco: cuociono 25-30 minuti dal bollore. Intanto trita finissimi {L1 Carote}, {L1 Sedano} e {L1 Cipolla} per il ragù.'],
+               ['0:10', 'Ragù di lenticchie: nella casseruola scalda {L1 Olio} con 2 cucchiai d\'acqua e stufa il trito 5 minuti. Aggiungi {L1 Lenticchie} sciacquate, {L1 Passata} e {L1 =60 ml|acqua}. Fuoco basso, coperchio socchiuso, 20-25 minuti, mescolando ogni tanto: se si asciuga troppo aggiungi un goccio d\'acqua calda.'],
+               ['0:15', 'Appoggia il cestello sopra le patate e cuoci al vapore {P1 Merluzzo}, 8-10 minuti (anche da surgelato). Intanto grattugia {C1 Zucchine} e strizzale in un canovaccio, poi impastale con {C1 tacchino}, {C1 Pangrattato} e {C1 Grana}. Forma polpettine piccole e schiacciate, 5-6 a porzione.'],
+               ['0:25', 'Accendi il forno a 180 °C. In una padella porta a bollore {C1 Passata} con {C1 =30 ml|acqua} e {C1 Olio}, adagia le polpettine di tacchino e cuoci coperto 15 minuti, girandole a metà. Togli il merluzzo dal cestello e sbriciolalo su un piatto controllando le spine due volte.'],
+               ['0:35', 'Scola e pela le patate e schiacciale con il merluzzo, {P1 Grana}, un po\' di prezzemolo tritato e di scorza di limone grattugiata. Forma polpettine schiacciate da 3 cm (4 a porzione), passale in {P1 Pangrattato}, mettile in teglia con {P1 Olio} e in forno 15 minuti. Spegni le polpettine di tacchino.'],
+               ['0:40', 'Muffin: in un padellino stufa {J1 Porro} a rondelle sottili e {J1 Carote} grattugiate con {J1 Olio} e 2 cucchiai d\'acqua, 8 minuti. In una ciotola sbatti {J1 Uova} con {J1 Grana} e {J1 Farina}, poi unisci le verdure intiepidite. Riempi gli stampi a metà: 2 muffin a porzione.'],
                ['0:50', 'Sforna le polpettine di merluzzo e inforna i muffin, 15-18 minuti: sono pronti quando lo stecchino al centro esce asciutto. Il ragù, spento da qualche minuto, va frullato o schiacciato secondo l\'età.'],
                ['1:10', 'Porziona (vedi "Come dividere in porzioni"): ragù a peso nei contenitori, polpettine di tacchino con il loro sugo nei contenitori, polpettine di merluzzo e muffin distesi sul vassoio.'],
                ['1:30', 'Dopo massimo un\'ora fuori dal frigo: coperchi, etichette e freezer. Il vassoio va in freezer così com\'è; tra 1-2 ore sposta polpettine e muffin nei sacchetti. Il ragù di lunedì resta in frigo.']] },
-  2: { total: 'circa 2 ore (1 ora e 15 con ceci in vetro)', before: 'La sera prima: ceci in ammollo, oppure comprate ceci in vetro senza sale. Pesa vuote le pentole di vellutata, ragù e sugo di orata. Tira fuori 7 contenitori (14 con la doppia dose), un vassoio infarinato e 2 sacchetti gelo per gli gnudi.',
-       steps: [['0:00', 'Ceci scolati in una pentola d\'acqua fredda senza sale con un rametto di rosmarino: 1 ora e mezza dal bollore (25 minuti in pentola a pressione; se sono in vetro salta questo passaggio).'],
-               ['0:05', 'Ragù di manzo: trita finissimi carota, sedano e cipolla e stufali 5 minuti con olio e due cucchiai d\'acqua. Aggiungi la carne e sgranala con il cucchiaio di legno senza farla diventare croccante. Unisci passata e un bicchiere d\'acqua, coperchio, fuoco basso per un\'ora.'],
-               ['0:20', 'In una terza pentola stufa porro e zucca a cubetti 15 minuti con olio e poca acqua. In una padella cuoci gli spinaci surgelati con due cucchiai d\'acqua, 6-8 minuti.'],
-               ['0:35', 'Gnudi: strizza molto bene gli spinaci in un canovaccio e tritali. Mescola con ricotta sgocciolata, grana e farina. Con due cucchiaini forma gnocchetti, rotolali nella farina e mettili distanziati sul vassoio infarinato: circa 8 a porzione. Vassoio subito in freezer.'],
-               ['1:00', 'Sugo di orata: stufa cipolla e zucchina a cubetti piccolissimi 8 minuti, aggiungi la passata e cuoci 10 minuti, poi il filetto a pezzetti senza pelle per 5-6 minuti. Sbriciola controllando le spine.'],
+  2: { total: 'circa 2 ore (1 ora e 15 con ceci in vetro)', before: 'La sera prima: {L2 Ceci} in ammollo in una ciotola d\'acqua fredda, oppure comprate ceci in vetro senza sale ({L2 =40 g|ceci sgocciolati}). Pesa vuote le pentole di vellutata, ragù e sugo di orata. Tira fuori 7 contenitori (14 con la doppia dose), un vassoio infarinato e 2 sacchetti gelo per gli gnudi.',
+       steps: [['0:00', 'Scola i ceci dall\'ammollo e mettili in una pentola con {L2 =300 ml|acqua} fredda senza sale e un rametto di rosmarino: 1 ora e mezza dal bollore (25 minuti in pentola a pressione). Con i ceci in vetro salta questo passaggio.'],
+               ['0:05', 'Ragù di manzo: trita finissimi {C2 Carote}, {C2 Sedano} e {C2 Cipolla} e stufali 5 minuti con {C2 Olio} e 2 cucchiai d\'acqua. Aggiungi {C2 manzo} e sgranalo con il cucchiaio di legno senza farlo diventare croccante. Unisci {C2 Passata} e {C2 =60 ml|acqua}, coperchio, fuoco basso per un\'ora.'],
+               ['0:20', 'In una terza pentola stufa {L2 Porro} a rondelle e {L2 Zucca} a cubetti con {L2 Olio} e {L2 =30 ml|acqua}, 15 minuti. In una padella cuoci {J2 Spinaci} con 2 cucchiai d\'acqua, 6-8 minuti.'],
+               ['0:35', 'Gnudi: strizza molto bene gli spinaci in un canovaccio e tritali. In una ciotola mescolali con {J2 Ricotta} ben sgocciolata, {J2 Grana} e {J2 Farina}. Con due cucchiaini forma gnocchetti, rotolali in un velo di farina e mettili distanziati sul vassoio infarinato: circa 8 a porzione. Vassoio subito in freezer.'],
+               ['1:00', 'Sugo di orata: stufa {P2 Cipolla} tritata e {P2 Zucchine} a cubetti piccolissimi con {P2 Olio} e 2 cucchiai d\'acqua, 8 minuti. Aggiungi {P2 Passata} e cuoci 10 minuti, poi {P2 orata} senza pelle a pezzetti per 5-6 minuti. Sbriciola controllando le spine.'],
                ['1:15', 'Controlla il ragù: se si asciuga troppo aggiungi un goccio d\'acqua. Spegnilo quando è morbido e ben amalgamato e dagli qualche secondo di minipimer se Enea è sui 10 mesi.'],
-               ['1:30', 'Ceci pronti: uniscili a zucca e porro con un po\' della loro acqua, frulla e passa al passaverdure per togliere le bucce. Deve restare densa.'],
+               ['1:30', 'Ceci pronti: scolali tenendo da parte la loro acqua. Uniscili a zucca e porro con 3-4 cucchiai di quell\'acqua, frulla e passa al passaverdure per togliere le bucce. Deve restare densa.'],
                ['1:45', 'Porziona a peso vellutata, ragù e sugo di orata. Dopo massimo un\'ora coperchi, etichette e freezer; la vellutata di lunedì resta in frigo. Gli gnudi ormai duri passano dal vassoio ai sacchetti, 8 per sacchetto.']] },
-  3: { total: 'circa 1 ora e 45', before: 'La sera prima: cannellini in ammollo, oppure cannellini in vetro senza sale. Pesa vuote le pentole della crema di broccoli e dello spezzatino. Tira fuori 4 contenitori e 5 sacchetti gelo (il doppio con la doppia dose), una teglia con carta forno, un vassoio e carta forno a quadrati per i pancake.',
-       steps: [['0:00', 'Cannellini scolati in acqua fredda senza sale: 1 ora dal bollore. In un\'altra pentola le patate intere con la buccia in acqua fredda (25-30 minuti dal bollore).'],
-               ['0:05', 'Spezzatino: togli pelle e grasso al pollo e taglialo a cubetti, fallo insaporire 3 minuti con cipolla e olio, poi carote e patate a cubetti, rosmarino e acqua a filo. Coperchio, fuoco basso, 40 minuti.'],
-               ['0:15', 'Appoggia il cestello sopra le patate: cimette di broccolo e porro al vapore 10-12 minuti, con il salmone senza pelle sopra negli ultimi 8 minuti.'],
-               ['0:30', 'Togli il salmone e controlla le spine. Frulla broccoli e porro con un po\' di acqua di cottura e l\'olio fino a una crema densa, poi unisci il salmone sbriciolato (per i 10 mesi frulla tutto insieme).'],
-               ['0:45', 'Pancake: grattugia la carota finissima, sbatti l\'uovo con farina, grana, carota e un cucchiaio d\'acqua. In padella antiaderente appena unta versa cucchiaiate piccole, 2-3 minuti per lato a fuoco basso, a gruppi: 4-5 pancake a porzione. Mettili a raffreddare sul vassoio.'],
-               ['1:05', 'Accendi il forno a 180 °C. Cannellini pronti: scolali, schiacciali con le patate pelate, grana e prezzemolo. Forma medaglioni schiacciati da 3-4 cm (3 a porzione), pangrattato, in teglia con un filo d\'olio e in forno 18 minuti, girandoli a metà. Spegni lo spezzatino quando il pollo si sfilaccia.'],
+  3: { total: 'circa 1 ora e 45', before: 'La sera prima: {L3 cannellini} in ammollo in una ciotola d\'acqua fredda, oppure cannellini in vetro senza sale ({L3 =40 g|cannellini sgocciolati}). Pesa vuote le pentole della crema di broccoli e dello spezzatino. Tira fuori 4 contenitori e 5 sacchetti gelo (il doppio con la doppia dose), una teglia con carta forno, un vassoio e carta forno a quadrati per i pancake.',
+       steps: [['0:00', 'Scola i cannellini e mettili in una pentola con {L3 =250 ml|acqua} fredda senza sale: 1 ora dal bollore (con quelli in vetro salta questo passaggio). In un\'altra pentola metti {L3 Patate} intere con la buccia, coperte di acqua fredda: 25-30 minuti dal bollore.'],
+               ['0:05', 'Spezzatino: togli pelle e grasso a {C3 pollo} e taglialo a cubetti. Fallo insaporire 3 minuti con {C3 Cipolla} tritata e {C3 Olio}, poi aggiungi {C3 Carote} e {C3 Patate} a cubetti, un rametto di rosmarino e {C3 =80 ml|acqua}. Coperchio, fuoco basso, 40 minuti.'],
+               ['0:15', 'Appoggia il cestello sopra le patate e cuoci al vapore {P3 Broccoli} a cimette e {P3 Porro} a rondelle, 10-12 minuti. Negli ultimi 8 minuti aggiungi sopra {P3 salmone} senza pelle.'],
+               ['0:30', 'Togli il salmone e controlla le spine. Frulla broccoli e porro con {P3 Olio} e 3-4 cucchiai di acqua di cottura fino a una crema densa, poi unisci il salmone sbriciolato (per i 10 mesi frulla tutto insieme).'],
+               ['0:45', 'Pancake: grattugia finissime {J3 Carote}. In una ciotola sbatti {J3 Uova} con {J3 Farina}, {J3 Grana}, le carote e {J3 =15 ml|acqua}: l\'impasto deve essere denso. In una padella antiaderente unta con {J3 Olio} versa cucchiaiate piccole, 2-3 minuti per lato a fuoco basso, a gruppi: 4-5 pancake a porzione. Mettili a raffreddare sul vassoio.'],
+               ['1:05', 'Accendi il forno a 180 °C. Cannellini pronti: scolali e schiacciali con le patate pelate, {L3 Grana} e un po\' di prezzemolo tritato. Forma medaglioni schiacciati da 3-4 cm (3 a porzione), passali in {L3 Pangrattato}, mettili in teglia con {L3 Olio} e in forno 18 minuti, girandoli a metà. Spegni lo spezzatino quando il pollo si sfilaccia.'],
                ['1:30', 'Sfilaccia il pollo. Porziona a peso crema di broccoli e spezzatino; medaglioni sul vassoio; pancake separati dalla carta forno. Dopo massimo un\'ora coperchi, etichette e freezer. I medaglioni di lunedì restano in frigo.']] },
-  4: { total: 'circa 2 ore', before: 'La sera prima: borlotti in ammollo. Pesa vuote le pentole dei borlotti e dello spezzatino. Tira fuori 7 contenitori normali e 2 da forno (il doppio con la doppia dose) per il pasticcio.',
-       steps: [['0:00', 'Borlotti: stufa il trito di carota, sedano e cipolla 5 minuti con olio e poca acqua, aggiungi borlotti scolati, passata, rosmarino e acqua a coprire abbondantemente. Coperchio, fuoco basso, 1 ora e 30.'],
-               ['0:05', 'Spezzatino di vitello: cubetti piccoli insaporiti con cipolla e olio, poi carote a listarelle, passata e acqua a coprire. Coperchio, fuoco basso, 1 ora e 15.'],
-               ['0:15', 'Accendi il forno a 180 °C. Patate intere con la buccia in acqua fredda (25-30 minuti dal bollore) con il cestello sopra per il cavolfiore a cimette (12 minuti al vapore).'],
-               ['0:30', 'Pasticcio: cuoci la pasta 3 minuti meno del tempo indicato e scolala. Schiaccia il cavolfiore e mescolalo con pasta, ricotta, grana e olio. Riempi i contenitori da forno, uno a porzione, e inforna 15 minuti.'],
-               ['0:50', 'Nasello: stufa la cipolla, aggiungi la passata e cuoci 10 minuti, poi il nasello a pezzi per 6 minuti. Sbriciolalo controllando le spine.'],
-               ['1:00', 'Purè: pela le patate e schiacciale con un po\' della loro acqua e un filo d\'olio (o un goccio del latte di Enea). Sforna il pasticcio e lascialo intiepidire nei suoi contenitori.'],
-               ['1:15', 'Piselli nello spezzatino, ancora 15 minuti.'],
+  4: { total: 'circa 2 ore', before: 'La sera prima: {L4 borlotti} in ammollo in una ciotola d\'acqua fredda. Pesa vuote le pentole dei borlotti e dello spezzatino. Tira fuori 7 contenitori normali e 2 da forno (il doppio con la doppia dose) per il pasticcio.',
+       steps: [['0:00', 'Borlotti: trita {L4 Carote}, {L4 Sedano} e {L4 Cipolla} e stufali 5 minuti con {L4 Olio} e 2 cucchiai d\'acqua. Aggiungi i borlotti scolati, {L4 Passata}, un rametto di rosmarino e {L4 =200 ml|acqua}. Coperchio, fuoco basso, 1 ora e 30: se si asciuga aggiungi acqua calda.'],
+               ['0:05', 'Spezzatino di vitello: taglia {C4 vitello} a cubetti piccoli e fallo insaporire con {C4 Cipolla} tritata e {C4 Olio}. Aggiungi {C4 Carote} a listarelle, {C4 Passata} e {C4 =80 ml|acqua}. Coperchio, fuoco basso, 1 ora e 15.'],
+               ['0:15', 'Accendi il forno a 180 °C. Metti {P4 Patate} intere con la buccia in una pentola, coperte di acqua fredda (25-30 minuti dal bollore), e appoggia sopra il cestello con {J4 Cavolfiore} a cimette: 12 minuti al vapore.'],
+               ['0:30', 'Pasticcio: cuoci {J4 Pasta} in acqua bollente 3 minuti meno del tempo indicato e scolala. Schiaccia il cavolfiore e mescolalo con la pasta, {J4 Ricotta}, {J4 Grana} e {J4 Olio}. Riempi i contenitori da forno, uno a porzione, e inforna 15 minuti.'],
+               ['0:50', 'Nasello: stufa {P4 Cipolla} tritata con {P4 Olio*0.6} e 2 cucchiai d\'acqua, aggiungi {P4 Passata} e cuoci 10 minuti, poi {P4 nasello} a pezzi per 6 minuti. Sbriciolalo controllando le spine.'],
+               ['1:00', 'Purè: pela le patate e schiacciale con {P4 Olio*0.4} e 2-3 cucchiai della loro acqua (o un goccio del latte di Enea). Sforna il pasticcio e lascialo intiepidire nei suoi contenitori.'],
+               ['1:15', 'Aggiungi {C4 Piselli} allo spezzatino, ancora 15 minuti.'],
                ['1:35', 'Passa i borlotti al passaverdure tenendo la crema densa; trita o sfilaccia il vitello. Porziona a peso crema e spezzatino; nasello e purè affiancati nello stesso contenitore. Dopo massimo un\'ora coperchi, etichette e freezer. La crema di borlotti di lunedì resta in frigo.']] }
 };
+// dosi nella scaletta: {RICETTA Ingrediente*fattore} oppure {RICETTA =N g|cosa}
+const DISP = { "Olio extravergine d'oliva": 'olio extravergine', 'Passata di pomodoro senza sale': 'passata di pomodoro senza sale', 'Zucca (pulita)': 'zucca già pulita', 'Pasta piccola (ditalini, farfalline, risoni)': 'pastina', 'Spinaci a cubetti surgelati': 'spinaci surgelati a cubetti' };
+function nPortions(rid, w) { return MENU[w].filter(m => m[0] === rid).length * (state.double ? 2 : 1); }
+function dose(rid, spec, w) {
+  const r = R[rid], n = nPortions(rid, w);
+  const m = spec.match(/^=(\d+(?:\.\d+)?) (g|ml)\|(.+)$/);
+  if (m) {
+    const q = +m[1] * n * mult(), v = q >= 100 ? Math.round(q / 10) * 10 : Math.round(q / 5) * 5;
+    return `<b class="dz">${v} ${m[2]}</b> ${m[3] === 'acqua' ? 'd\'acqua' : 'di ' + m[3]}`;
+  }
+  const [alias, f] = spec.split('*'), fac = f ? +f : 1;
+  const ing = r.ing.find(([nm]) => nm.toLowerCase().includes(alias.toLowerCase()));
+  if (!ing) return alias;
+  const [nm, q] = ing, u = unitOf(nm), disp = DISP[nm] || nm.toLowerCase();
+  if (u === 'qb') return disp;
+  const tot = scaled(r, nm, q) * n * fac;
+  if (u === 'pz') { const k = Math.round(tot); return `<b class="dz">${k} ${k === 1 ? 'uovo' : 'uova'}</b>`; }
+  const g = rg(tot);
+  let s = `<b class="dz">${g} g</b> di ${disp}`;
+  if (nm.startsWith('Olio')) { if (g >= 15) { const c = Math.round(g / 5) / 2; s += ` (${String(c).replace('.', ',')} cucchiai)`; } else { const c = Math.max(1, Math.round(g / 5)); s += ` (${c} cucchiain${c === 1 ? 'o' : 'i'})`; } }
+  return s;
+}
+const doses = (txt, w) => txt.replace(/\{([A-Z]\d) ([^}]+)\}/g, (_, rid, spec) => dose(rid, spec, w));
 
 // elettrodomestici e attrezzi della sessione
 const APPL = {
@@ -1540,8 +1564,9 @@ function renderCook() {
   $('#cookTitle').textContent = 'Sessione di cucina · Settimana ' + w;
   weekPills($('#cookPills'), w, x => { state.cookWeek = x; renderCook(); });
   const rs = RECIPES.filter(r => r.week === w);
-  $('#cookTot').textContent = 'Durata ' + S.total + '. Prepara le basi da lunedì a domenica.';
-  $('#cookBefore').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Prima.</b> ${S.before}</div>`;
+  const nTot = RECIPES.filter(r => r.week === w).reduce((t, r) => t + nPortions(r.id, w), 0);
+  $('#cookTot').innerHTML = 'Durata ' + S.total + '. Le dosi in arancione sono già calcolate per le <b>' + nTot + ' porzioni</b> della settimana (' + (state.age === '12' ? '12+ mesi' : '10-11 mesi') + (state.double ? ', doppia dose' : '') + '): pesale prima di cominciare.';
+  $('#cookBefore').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Prima.</b> ${doses(S.before, w)}<br><span style="opacity:.8">Per orientarti: 1 carota media pesa circa 80 g, 1 patata media 150 g, 1 cipolla piccola 60 g, 1 costa di sedano 40 g, 1 zucchina media 150 g, 1 cucchiaio di grana 5 g, 1 cucchiaio di pangrattato 5 g, 1 cucchiaino d'olio 5 g, 1 cucchiaio d'olio 10 g.</span></div>`;
   const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
   const G = GANTT[w], tot = Math.max(...G.blocks.map(b => b[2]));
   const tags = STEPTAGS[w];
@@ -1549,7 +1574,7 @@ function renderCook() {
     const [ap, rc] = tags[i].split('|').map(x => x.trim().split(/\s+/).filter(Boolean));
     const st = toMin(t), en = i + 1 < S.steps.length ? toMin(S.steps[i + 1][0]) : tot;
     const chips = ap.map(apChip).join('') + rc.map(id => id === 'tutte' ? '<span class="rd all">Tutte le ricette</span>' : `<span class="rd" style="${catVars(R[id].cat)}" title="${R[id].name}">${ICONS[R[id].cat]}</span>`).join('');
-    return `<li data-s="${st}" data-e="${en}"><span class="t"><span>${t}</span></span><div><div class="chips">${chips}</div><span>${s}</span></div></li>`;
+    return `<li data-s="${st}" data-e="${en}"><span class="t"><span>${t}</span></span><div><div class="chips">${chips}</div><span>${doses(s, w)}</span></div></li>`;
   }).join('');
   $('#equip').innerHTML = EQUIP[w].map(([k, d]) => `<div class="eq ${d.startsWith('Spento') ? 'off' : ''}" style="--a:${APPL[k].color}"><i>${apSvg(k)}</i><b>${APPL[k].name}</b><span>${d}</span></div>`).join('');
   const pct = m => (m / tot);
